@@ -1,5 +1,6 @@
 import './filters/result-filters.js'
 import './account/account.js'
+import './lead-widget/lead-widget.js'
 import './cards/cards.js'
 import './ui/ui.js'
 import './ui/tooltip/tooltip.js'

@@ -3297,3 +3297,103 @@ msgstr "+ WhatsApp hinzufügen"
 #: core/template-parts/account/profile.php
 msgid "Remove number"
 msgstr "Nummer entfernen"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Request a call"
+msgstr "Rückruf anfordern"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Leave your contacts and a broker will call you back shortly."
+msgstr "Hinterlassen Sie Ihre Kontaktdaten, ein Makler ruft Sie in Kürze zurück."
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Your name"
+msgstr "Ihr Name"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Comment"
+msgstr "Kommentar"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Website"
+msgstr "Website"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "By sending the form you agree to our %s."
+msgstr "Mit dem Absenden des Formulars stimmen Sie unserer %s zu."
+
+#: core/components/lead-widget/lead-widget.php
+msgid "privacy policy"
+msgstr "Datenschutzerklärung"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Send request"
+msgstr "Anfrage senden"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Please tell us your name."
+msgstr "Bitte nennen Sie uns Ihren Namen."
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Please provide a valid phone number."
+msgstr "Bitte geben Sie eine gültige Telefonnummer an."
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Thank you! We will call you back shortly."
+msgstr "Danke! Wir rufen Sie in Kürze zurück."
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Something went wrong. Please try again later."
+msgstr "Etwas ist schiefgelaufen. Bitte versuchen Sie es später erneut."
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Sending…"
+msgstr "Wird gesendet…"
+
+#: core/components/lead-widget/functions.php
+msgid "A new request has been left on the website."
+msgstr "Auf der Website wurde eine neue Anfrage hinterlassen."
+
+#: core/components/lead-widget/functions.php
+msgid "New lead"
+msgstr "Neue Anfrage"
+
+#: core/components/lead-widget/functions.php
+msgid "Name"
+msgstr "Name"
+
+#: core/components/lead-widget/functions.php
+msgid "Listing"
+msgstr "Objekt"
+
+#: core/components/lead-widget/functions.php
+msgid "Language"
+msgstr "Sprache"
+
+#: core/components/lead-widget/functions.php
+msgid "Source"
+msgstr "Quelle"
+
+#: core/components/lead-widget/functions.php
+msgid "Open the lead"
+msgstr "Anfrage öffnen"
+
+#: core/components/lead-widget/functions.php
+msgid "Export to CSV"
+msgstr "Als CSV exportieren"
+
+#: core/components/lead-widget/functions.php
+msgid "Date"
+msgstr "Datum"
+
+#: core/components/lead-widget/functions.php
+msgid "Fill time, s"
+msgstr "Ausfüllzeit, s"
+
+#: core/components/lead-widget/functions.php
+msgid "You are not allowed to export leads."
+msgstr "Sie dürfen keine Anfragen exportieren."
+
+#: core/components/lead-widget/functions.php
+msgid "Too many requests. Please try again later."
+msgstr "Zu viele Anfragen. Bitte versuchen Sie es später erneut."

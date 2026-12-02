@@ -204,6 +204,18 @@
             ],
             "Make cover": [
                 "Сделать обложкой"
+            ],
+            "Please tell us your name.": [
+                "Укажите, как к вам обращаться."
+            ],
+            "Please provide a valid phone number.": [
+                "Укажите корректный номер телефона."
+            ],
+            "Something went wrong. Please try again later.": [
+                "Что-то пошло не так. Попробуйте позже."
+            ],
+            "Sending…": [
+                "Отправляем…"
             ]
         }
     }

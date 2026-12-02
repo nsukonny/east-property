@@ -204,6 +204,18 @@
             ],
             "Make cover": [
                 "कवर बनाएं"
+            ],
+            "Please tell us your name.": [
+                "कृपया अपना नाम बताएं।"
+            ],
+            "Please provide a valid phone number.": [
+                "कृपया मान्य फ़ोन नंबर दें।"
+            ],
+            "Something went wrong. Please try again later.": [
+                "कुछ गड़बड़ हो गई। बाद में फिर कोशिश करें।"
+            ],
+            "Sending…": [
+                "भेजा जा रहा है…"
             ]
         }
     }

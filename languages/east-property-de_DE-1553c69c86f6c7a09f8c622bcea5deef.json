@@ -204,6 +204,18 @@
             ],
             "Make cover": [
                 "Als Titelbild festlegen"
+            ],
+            "Please tell us your name.": [
+                "Bitte nennen Sie uns Ihren Namen."
+            ],
+            "Please provide a valid phone number.": [
+                "Bitte geben Sie eine gültige Telefonnummer an."
+            ],
+            "Something went wrong. Please try again later.": [
+                "Etwas ist schiefgelaufen. Bitte versuchen Sie es später erneut."
+            ],
+            "Sending…": [
+                "Wird gesendet…"
             ]
         }
     }

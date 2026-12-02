@@ -96,7 +96,7 @@ add_action( 'init', static function (): void {
 				'page_title' => __( 'Настройки', 'east-property' ) . ' ' . PROJECT_NAME,
 				'menu_title' => __( 'Настройки', 'east-property' ) . ' ' . PROJECT_NAME,
 				'menu_slug'  => 'theme-options',
-				'capability' => 'edit_posts',
+				'capability' => 'manage_options',
 				'redirect'   => false,
 			)
 		);

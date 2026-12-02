@@ -3297,3 +3297,103 @@ msgstr "+ WhatsApp जोड़ें"
 #: core/template-parts/account/profile.php
 msgid "Remove number"
 msgstr "नंबर हटाएं"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Request a call"
+msgstr "कॉल का अनुरोध करें"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Leave your contacts and a broker will call you back shortly."
+msgstr "अपना संपर्क छोड़ें, ब्रोकर शीघ्र ही आपको कॉल करेगा।"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Your name"
+msgstr "आपका नाम"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Comment"
+msgstr "टिप्पणी"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Website"
+msgstr "वेबसाइट"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "By sending the form you agree to our %s."
+msgstr "फ़ॉर्म भेजकर आप हमारी %s से सहमत होते हैं।"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "privacy policy"
+msgstr "गोपनीयता नीति"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Send request"
+msgstr "अनुरोध भेजें"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Please tell us your name."
+msgstr "कृपया अपना नाम बताएं।"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Please provide a valid phone number."
+msgstr "कृपया मान्य फ़ोन नंबर दें।"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Thank you! We will call you back shortly."
+msgstr "धन्यवाद! हम शीघ्र ही आपको कॉल करेंगे।"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Something went wrong. Please try again later."
+msgstr "कुछ गड़बड़ हो गई। बाद में फिर कोशिश करें।"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Sending…"
+msgstr "भेजा जा रहा है…"
+
+#: core/components/lead-widget/functions.php
+msgid "A new request has been left on the website."
+msgstr "वेबसाइट पर एक नया अनुरोध आया है।"
+
+#: core/components/lead-widget/functions.php
+msgid "New lead"
+msgstr "नई लीड"
+
+#: core/components/lead-widget/functions.php
+msgid "Name"
+msgstr "नाम"
+
+#: core/components/lead-widget/functions.php
+msgid "Listing"
+msgstr "संपत्ति"
+
+#: core/components/lead-widget/functions.php
+msgid "Language"
+msgstr "भाषा"
+
+#: core/components/lead-widget/functions.php
+msgid "Source"
+msgstr "स्रोत"
+
+#: core/components/lead-widget/functions.php
+msgid "Open the lead"
+msgstr "लीड खोलें"
+
+#: core/components/lead-widget/functions.php
+msgid "Export to CSV"
+msgstr "CSV में निर्यात करें"
+
+#: core/components/lead-widget/functions.php
+msgid "Date"
+msgstr "दिनांक"
+
+#: core/components/lead-widget/functions.php
+msgid "Fill time, s"
+msgstr "भरने का समय, सेकंड"
+
+#: core/components/lead-widget/functions.php
+msgid "You are not allowed to export leads."
+msgstr "आपको लीड निर्यात करने की अनुमति नहीं है।"
+
+#: core/components/lead-widget/functions.php
+msgid "Too many requests. Please try again later."
+msgstr "बहुत अधिक अनुरोध। कृपया बाद में प्रयास करें।"
