@@ -770,7 +770,7 @@ function ajax_get_map_property(): void {
 				'id'    => $unit['ID'],
 				'price' => get_price_html( $unit['price'] ),
 				'image' => $unit['gallery'][0]['sizes']['medium'] ?? '',
-				'beds'  => $unit['bedrooms'],
+				'beds'  => core_is_office_type( (string) ( $unit['unit_type'] ?? '' ) ) ? '' : $unit['bedrooms'],
 				'area'  => $unit['area_size'],
 				'url'   => $unit['url'],
 			);
