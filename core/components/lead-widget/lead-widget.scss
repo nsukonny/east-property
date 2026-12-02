@@ -1,0 +1,146 @@
+@use '../../../assets/scss/vars' as v;
+@use '../../../src/scss/mixins/typography/titles' as h;
+@use '../../../src/scss/mixins/typography/text' as p;
+
+.lead-modal {
+	.modal {
+		width: 100%;
+		max-width: 480px;
+		padding: 24px;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+		border-radius: v.$br16;
+		background-color: v.$c-white;
+
+		&-info {
+			width: 100%;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+
+			&-inner {
+				width: 100%;
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 16px;
+
+				p {
+					color: v.$c-black;
+
+					@include p.t-text;
+				}
+			}
+		}
+
+		&-title {
+			width: 100%;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px;
+			margin-bottom: 10px;
+
+			h3 {
+				color: v.$c-black;
+
+				@include h.t-header;
+			}
+		}
+	}
+}
+
+.lead-launcher {
+	position: fixed;
+	bottom: 15%;
+	left: 0;
+	z-index: 90;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 14px 6px;
+	border: 0;
+	border-radius: 0 v.$br8 v.$br8 0;
+	background-color: v.$c-orange;
+	color: v.$c-white;
+	box-shadow: v.$shadow-1;
+	cursor: pointer;
+	transition: background-color ease-in-out v.$tr, padding ease-in-out v.$tr;
+
+	img {
+		display: block;
+		width: 24px;
+		height: 24px;
+		filter: brightness(0) invert(1);
+	}
+
+	span {
+		writing-mode: vertical-rl;
+		font-family: "Inter", sans-serif;
+		font-weight: 400;
+		font-size: 15px;
+		line-height: 18px;
+		letter-spacing: 0.02em;
+		white-space: nowrap;
+	}
+
+	&:hover,
+	&:focus-visible {
+		background-color: v.$c-orange-dark;
+		padding-right: 12px;
+	}
+
+	@media (max-width: 767px) {
+		padding: 12px 8px;
+
+		span {
+			display: none;
+		}
+	}
+
+	@media print {
+		display: none;
+	}
+}
+
+.lead-form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	width: 100%;
+
+	textarea {
+		min-height: 88px;
+		resize: vertical;
+	}
+
+	.button {
+		width: 100%;
+	}
+}
+
+.lead-form-trap {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.lead-form-consent {
+	margin: -4px 0 0;
+	color: v.$c-text-grey;
+	font-size: 12px;
+	line-height: 16px;
+
+	a {
+		color: v.$c-orange;
+		text-decoration: underline;
+	}
+}

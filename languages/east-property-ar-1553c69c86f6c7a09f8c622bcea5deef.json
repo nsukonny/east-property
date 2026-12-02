@@ -204,6 +204,18 @@
             ],
             "Make cover": [
                 "تعيين كغلاف"
+            ],
+            "Please tell us your name.": [
+                "يرجى إخبارنا باسمك."
+            ],
+            "Please provide a valid phone number.": [
+                "يرجى إدخال رقم هاتف صحيح."
+            ],
+            "Something went wrong. Please try again later.": [
+                "حدث خطأ ما. يرجى المحاولة لاحقًا."
+            ],
+            "Sending…": [
+                "جارٍ الإرسال…"
             ]
         }
     }

@@ -3323,3 +3323,83 @@ msgstr "+ إضافة WhatsApp"
 #: core/template-parts/account/profile.php
 msgid "Remove number"
 msgstr "حذف الرقم"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Request a call"
+msgstr "اطلب مكالمة"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Leave your contacts and a broker will call you back shortly."
+msgstr "اترك بيانات الاتصال وسيتصل بك أحد الوسطاء قريبًا."
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Your name"
+msgstr "اسمك"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Comment"
+msgstr "تعليق"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "By sending the form you agree to our %s."
+msgstr "بإرسال النموذج فإنك توافق على %s الخاصة بنا."
+
+#: core/components/lead-widget/lead-widget.php
+msgid "privacy policy"
+msgstr "سياسة الخصوصية"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Send request"
+msgstr "إرسال الطلب"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Please tell us your name."
+msgstr "يرجى إخبارنا باسمك."
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Please provide a valid phone number."
+msgstr "يرجى إدخال رقم هاتف صحيح."
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Thank you! We will call you back shortly."
+msgstr "شكرًا لك! سنتصل بك قريبًا."
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Something went wrong. Please try again later."
+msgstr "حدث خطأ ما. يرجى المحاولة لاحقًا."
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Sending…"
+msgstr "جارٍ الإرسال…"
+
+#: core/components/lead-widget/functions.php
+msgid "A new request has been left on the website."
+msgstr "تم ترك طلب جديد على الموقع."
+
+#: core/components/lead-widget/functions.php
+msgid "New lead"
+msgstr "طلب جديد"
+
+#: core/components/lead-widget/functions.php
+msgid "Name"
+msgstr "الاسم"
+
+#: core/components/lead-widget/functions.php
+msgid "Listing"
+msgstr "العقار"
+
+#: core/components/lead-widget/functions.php
+msgid "Language"
+msgstr "اللغة"
+
+#: core/components/lead-widget/functions.php
+msgid "Source"
+msgstr "المصدر"
+
+#: core/components/lead-widget/functions.php
+msgid "Open the lead"
+msgstr "فتح الطلب"

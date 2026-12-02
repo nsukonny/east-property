@@ -3295,3 +3295,83 @@ msgstr ""
 #: core/template-parts/account/profile.php
 msgid "Remove number"
 msgstr ""
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Request a call"
+msgstr ""
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Leave your contacts and a broker will call you back shortly."
+msgstr ""
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Your name"
+msgstr ""
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Comment"
+msgstr ""
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Website"
+msgstr ""
+
+#: core/components/lead-widget/lead-widget.php
+msgid "By sending the form you agree to our %s."
+msgstr ""
+
+#: core/components/lead-widget/lead-widget.php
+msgid "privacy policy"
+msgstr ""
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Send request"
+msgstr ""
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Please tell us your name."
+msgstr ""
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Please provide a valid phone number."
+msgstr ""
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Thank you! We will call you back shortly."
+msgstr ""
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Something went wrong. Please try again later."
+msgstr ""
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Sending…"
+msgstr ""
+
+#: core/components/lead-widget/functions.php
+msgid "A new request has been left on the website."
+msgstr ""
+
+#: core/components/lead-widget/functions.php
+msgid "New lead"
+msgstr ""
+
+#: core/components/lead-widget/functions.php
+msgid "Name"
+msgstr ""
+
+#: core/components/lead-widget/functions.php
+msgid "Listing"
+msgstr ""
+
+#: core/components/lead-widget/functions.php
+msgid "Language"
+msgstr ""
+
+#: core/components/lead-widget/functions.php
+msgid "Source"
+msgstr ""
+
+#: core/components/lead-widget/functions.php
+msgid "Open the lead"
+msgstr ""

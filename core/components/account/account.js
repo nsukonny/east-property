@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
  *
  * @return {string} Grouped number, empty when there are no digits.
  */
-const formatPhone = (value) => {
+export const formatPhone = (value) => {
 	const digits = String(value).replace(/\D+/g, '');
 	if (!digits) return '';
 
@@ -44,7 +44,7 @@ const formatPhone = (value) => {
  *
  * @param {HTMLInputElement} input Field being typed into.
  */
-const reformatPhoneInput = (input) => {
+export const reformatPhoneInput = (input) => {
 	const caret = input.selectionStart ?? input.value.length;
 	const digitsBefore = input.value.slice(0, caret).replace(/\D+/g, '').length;
 	const formatted = formatPhone(input.value);

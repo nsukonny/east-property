@@ -204,6 +204,18 @@
             ],
             "Make cover": [
                 "设为封面"
+            ],
+            "Please tell us your name.": [
+                "请告诉我们您的姓名。"
+            ],
+            "Please provide a valid phone number.": [
+                "请填写有效的电话号码。"
+            ],
+            "Something went wrong. Please try again later.": [
+                "出了点问题，请稍后再试。"
+            ],
+            "Sending…": [
+                "发送中…"
             ]
         }
     }

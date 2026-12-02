@@ -3298,3 +3298,83 @@ msgstr "+ 添加 WhatsApp"
 #: core/template-parts/account/profile.php
 msgid "Remove number"
 msgstr "删除号码"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Request a call"
+msgstr "预约回电"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Leave your contacts and a broker will call you back shortly."
+msgstr "留下您的联系方式，经纪人会尽快回电。"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Your name"
+msgstr "您的姓名"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Comment"
+msgstr "备注"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Website"
+msgstr "网站"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "By sending the form you agree to our %s."
+msgstr "提交此表单即表示您同意我们的%s。"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "privacy policy"
+msgstr "隐私政策"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Send request"
+msgstr "提交申请"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Please tell us your name."
+msgstr "请告诉我们您的姓名。"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Please provide a valid phone number."
+msgstr "请填写有效的电话号码。"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Thank you! We will call you back shortly."
+msgstr "感谢您！我们会尽快回电。"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Something went wrong. Please try again later."
+msgstr "出了点问题，请稍后再试。"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Sending…"
+msgstr "发送中…"
+
+#: core/components/lead-widget/functions.php
+msgid "A new request has been left on the website."
+msgstr "网站上收到一条新的申请。"
+
+#: core/components/lead-widget/functions.php
+msgid "New lead"
+msgstr "新线索"
+
+#: core/components/lead-widget/functions.php
+msgid "Name"
+msgstr "姓名"
+
+#: core/components/lead-widget/functions.php
+msgid "Listing"
+msgstr "房源"
+
+#: core/components/lead-widget/functions.php
+msgid "Language"
+msgstr "语言"
+
+#: core/components/lead-widget/functions.php
+msgid "Source"
+msgstr "来源"
+
+#: core/components/lead-widget/functions.php
+msgid "Open the lead"
+msgstr "打开线索"

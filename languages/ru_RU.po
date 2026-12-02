@@ -3321,3 +3321,83 @@ msgstr "+ Добавить WhatsApp"
 #: core/template-parts/account/profile.php
 msgid "Remove number"
 msgstr "Удалить номер"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Request a call"
+msgstr "Заказать звонок"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Leave your contacts and a broker will call you back shortly."
+msgstr "Оставьте контакты, и брокер перезвонит вам в ближайшее время."
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Your name"
+msgstr "Ваше имя"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Comment"
+msgstr "Комментарий"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Website"
+msgstr "Сайт"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "By sending the form you agree to our %s."
+msgstr "Отправляя форму, вы соглашаетесь с нашей %s."
+
+#: core/components/lead-widget/lead-widget.php
+msgid "privacy policy"
+msgstr "политикой конфиденциальности"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Send request"
+msgstr "Отправить заявку"
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Please tell us your name."
+msgstr "Укажите, как к вам обращаться."
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Please provide a valid phone number."
+msgstr "Укажите корректный номер телефона."
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Thank you! We will call you back shortly."
+msgstr "Спасибо! Мы перезвоним вам в ближайшее время."
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Something went wrong. Please try again later."
+msgstr "Что-то пошло не так. Попробуйте позже."
+
+#: core/components/lead-widget/lead-widget.php
+msgid "Sending…"
+msgstr "Отправляем…"
+
+#: core/components/lead-widget/functions.php
+msgid "A new request has been left on the website."
+msgstr "На сайте оставили новую заявку."
+
+#: core/components/lead-widget/functions.php
+msgid "New lead"
+msgstr "Новая заявка"
+
+#: core/components/lead-widget/functions.php
+msgid "Name"
+msgstr "Имя"
+
+#: core/components/lead-widget/functions.php
+msgid "Listing"
+msgstr "Объект"
+
+#: core/components/lead-widget/functions.php
+msgid "Language"
+msgstr "Язык"
+
+#: core/components/lead-widget/functions.php
+msgid "Source"
+msgstr "Источник"
+
+#: core/components/lead-widget/functions.php
+msgid "Open the lead"
+msgstr "Открыть заявку"

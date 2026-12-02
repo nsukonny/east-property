@@ -495,6 +495,45 @@
                     ]
                 }
             ]
+        },
+        {
+            "key": "field_6b2c4a71d5e03",
+            "label": "Лиды",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_6b2c4a9e5f118",
+            "label": "Куда слать заявки",
+            "name": "lead_emails",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Адреса для уведомлений о новых заявках с виджета, по одному в строке или через запятую. Пусто — письмо уйдёт на адрес администратора сайта.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
         }
     ],
     "location": [
@@ -519,5 +558,5 @@
     "allow_ai_access": false,
     "ai_description": "",
     "pll_display_field_instructions": 1,
-    "modified": 1792766700
+    "modified": 1796192997
 }
