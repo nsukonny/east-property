@@ -6,13 +6,16 @@
 /**
  * Agencies for the account dropdowns
  *
+ * Agencies live in the default language only, so the list ignores the language
+ * of the page and stays the same in every translation of the account.
+ *
  * @param int $limit Rows to return, -1 for all of them.
  *
  * @return array
  */
 function get_agencies( int $limit = - 1 ): array {
-	$current_language = core_get_current_language();
-	$cache_key        = md5( 'agencies_' . $current_language . '_' . (string) $limit );
+	$language  = function_exists( 'pll_default_language' ) ? (string) pll_default_language( 'slug' ) : 'en';
+	$cache_key = md5( 'agencies_' . $language . '_' . (string) $limit );
 
 	static $memo = array();
 	if ( isset( $memo[ $cache_key ] ) ) {
@@ -21,7 +24,7 @@ function get_agencies( int $limit = - 1 ): array {
 
 	$agencies = wp_cache_get( $cache_key, 'agencies' );
 	if ( false === $agencies ) {
-		$agencies = core_query_agencies( $limit, $current_language );
+		$agencies = core_query_agencies( $limit, $language );
 
 		wp_cache_set( $cache_key, $agencies, 'agencies', DAY_IN_SECONDS );
 	}

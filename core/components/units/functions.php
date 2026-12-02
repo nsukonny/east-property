@@ -34,6 +34,17 @@ function core_sanitize_listing_type( string $listing_type ): string {
 }
 
 /**
+ * Check the unit type has no bedrooms and no bathrooms to show
+ *
+ * @param string $unit_type Unit type slug.
+ *
+ * @return bool
+ */
+function core_is_office_type( string $unit_type ): bool {
+	return 'office' === strtolower( trim( $unit_type ) );
+}
+
+/**
  * Get a listing of units by filters
  *
  * @param string $listing_type
@@ -158,12 +169,13 @@ function core_query_units( $listing_type, $args ): array {
 		$params[] = sanitize_text_field( wp_unslash( $listing_type ) );
 	}
 
+	$joins[] = "
+		LEFT JOIN {$wpdb->postmeta} AS pm_unit_type
+			ON pm_unit_type.post_id = u.ID
+			AND pm_unit_type.meta_key = 'unit_type'
+	";
+
 	if ( ! empty( $args['unit_type'] ) ) {
-		$joins[]  = "
-			INNER JOIN {$wpdb->postmeta} AS pm_unit_type
-				ON pm_unit_type.post_id = u.ID
-				AND pm_unit_type.meta_key = 'unit_type'
-		";
 		$where[]  = 'pm_unit_type.meta_value = %s';
 		$params[] = (string) $args['unit_type'];
 	}
@@ -438,6 +450,7 @@ function core_query_units( $listing_type, $args ): array {
 			u_broker.ID AS broker_id,
 			u_broker.display_name AS broker_name,
 			
+			pm_unit_type.meta_value AS unit_type,
 			pm_beds.meta_value AS bedrooms,
 			pm_baths.meta_value AS bathrooms,
 			pm_area.meta_value AS area_size,

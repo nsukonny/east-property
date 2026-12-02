@@ -55,6 +55,8 @@ final class Estate_User {
 	}
 
 	/**
+	 * Agency of this user, read by id so the language of the page cannot hide it
+	 *
 	 * @return WP_Post|null
 	 */
 	public function get_agency(): ?WP_Post {
@@ -68,7 +70,10 @@ final class Estate_User {
 			return $this->agency;
 		}
 
-		$this->agency = get_field( 'agency', 'user_' . $this->id ) ?: null;
+		$agency_id = (int) get_user_meta( $this->id, 'agency', true );
+		$agency    = 0 < $agency_id ? get_post( $agency_id ) : null;
+
+		$this->agency = ( $agency instanceof WP_Post && 'agency' === $agency->post_type ) ? $agency : null;
 
 		return $this->agency;
 	}

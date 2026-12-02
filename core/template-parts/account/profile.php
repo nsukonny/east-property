@@ -19,8 +19,8 @@ $favourite_sort  = $args['favourite_sort'] ?? '';
 
 $user_entity = new Estate_User( $current_user );
 
-$user_agency      = get_field( 'agency', 'user_' . $current_user->ID );
-$user_agency_id   = $user_agency ? $user_agency->ID : null;
+$user_agency      = $user_entity->get_agency();
+$user_agency_id   = $user_agency?->ID;
 $user_avatar_url  = $user_entity->get_avatar();
 $user_avatar_data = $user_entity->get_avatar_data();
 $user_avatar_id   = $user_avatar_data['ID'] ?? '';

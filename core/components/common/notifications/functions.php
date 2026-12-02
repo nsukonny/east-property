@@ -64,8 +64,32 @@ function show_notify( $status, $path, $code, string $why = '' ): void {
 		session_write_close();
 	}
 
-	wp_safe_redirect( home_url( $path ) );
+	wp_safe_redirect( core_notify_url( (string) $path ) );
 	exit;
+}
+
+/**
+ * Where a notification lands: the language the form was submitted from
+ *
+ * The forms post to admin-post.php, where Polylang holds no language, so it is
+ * taken from the referer. A full url is kept as it is, it already carries one.
+ *
+ * @param string $path Path inside the site, or a full url.
+ *
+ * @return string
+ */
+function core_notify_url( string $path ): string {
+	if ( '' !== (string) wp_parse_url( $path, PHP_URL_HOST ) ) {
+		return $path;
+	}
+
+	$language = core_language_from_url( (string) wp_get_referer() );
+
+	if ( '' === $language ) {
+		return home_url( $path );
+	}
+
+	return pll_home_url( $language ) . ltrim( $path, '/' );
 }
 
 /**

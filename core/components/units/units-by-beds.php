@@ -12,6 +12,12 @@ if ( empty( $units_by_beds ) ) {
 		<?php foreach ( $units_by_beds as $units ) {
 			$beds = $units['beds'] ?? 1;
 
+			$rooms     = array_filter(
+				$units['units'] ?? array(),
+				static fn( $item ) => ! core_is_office_type( (string) ( $item['unit_type'] ?? '' ) )
+			);
+			$show_beds = '' !== (string) $beds && ! empty( $rooms );
+
 			$area = $units['min_area'] . ' - ' . $units['max_area'];
 			if ( $units['min_area'] === $units['max_area'] || ( empty( $units['min_area'] ) || empty( $units['max_area'] ) ) ) {
 				$area = $units['min_area'];
@@ -30,10 +36,12 @@ if ( empty( $units_by_beds ) ) {
 					$unit_floor_plans = $unit['floor_plans'] ?? array();
 
 					$content_cols = array();
-					if ( ! empty( $unit_beds ) ) {
+					if ( '' !== (string) $unit_beds && ! core_is_office_type( (string) ( $unit['unit_type'] ?? '' ) ) ) {
 						$content_cols[] = array(
 							'img'  => THEME_URL . '/assets/img/bed.svg',
-							'text' => $unit_beds . ' ' . __( 'Bed', 'east-property' ),
+							'text' => 0 === (int) $unit_beds
+								? __( 'Studio', 'east-property' )
+								: $unit_beds . ' ' . __( 'Bed', 'east-property' ),
 						);
 					}
 
@@ -69,22 +77,30 @@ if ( empty( $units_by_beds ) ) {
 				}
 			}
 
+			$title_cols = array();
+
+			if ( $show_beds ) {
+				$title_cols[] = array(
+					'img'  => THEME_URL . '/assets/img/bed.svg',
+					'text' => 0 === (int) $beds
+						? __( 'Studio', 'east-property' )
+						: $beds . ' ' . __( 'Beds', 'east-property' ),
+				);
+			}
+
+			$title_cols[] = array(
+				'img'  => THEME_URL . '/assets/img/meters.svg',
+				'text' => $area . ' ' . __( 'sqft', 'east-property' ),
+			);
+
+			$title_cols[] = array(
+				'text' => __( 'from', 'east-property' ) . ' <em>' . $price . '</em>',
+			);
+
 			get_component_template(
 				'ui/accordion/accordion',
 				array(
-					'title_cols'   => array(
-						array(
-							'img'  => THEME_URL . '/assets/img/bed.svg',
-							'text' => $beds . ' ' . __( 'Beds', 'east-property' ),
-						),
-						array(
-							'img'  => THEME_URL . '/assets/img/meters.svg',
-							'text' => $area . ' ' . __( 'sqft', 'east-property' ),
-						),
-						array(
-							'text' => __( 'from', 'east-property' ) . ' <em>' . $price . '</em>',
-						),
-					),
+					'title_cols'   => $title_cols,
 					'content_rows' => $content_rows,
 				)
 			);

@@ -108,21 +108,50 @@ function core_home_url( string $path = '' ): string {
 }
 
 /**
- * Get current language
+ * Current language, the default one where the request carries none
  *
  * @return string
  */
 function core_get_current_language(): string {
-	$current_language = 'en';
+	$current_language = '';
+
 	if ( function_exists( 'pll_current_language' ) ) {
-		$current_language = pll_current_language();
+		$current_language = (string) pll_current_language();
 	}
 
 	if ( '' === $current_language && function_exists( 'pll_default_language' ) ) {
 		$current_language = (string) pll_default_language( 'slug' );
 	}
 
-	return $current_language;
+	return '' === $current_language ? 'en' : $current_language;
+}
+
+/**
+ * Language an url belongs to, empty when it belongs to none of them
+ *
+ * @param string $url Url or path on this site.
+ *
+ * @return string
+ */
+function core_language_from_url( string $url ): string {
+	if ( '' === $url || ! function_exists( 'pll_languages_list' ) || ! function_exists( 'pll_home_url' ) ) {
+		return '';
+	}
+
+	$path     = trailingslashit( (string) wp_parse_url( $url, PHP_URL_PATH ) );
+	$language = '';
+	$matched  = 0;
+
+	foreach ( (array) pll_languages_list() as $slug ) {
+		$home = trailingslashit( (string) wp_parse_url( pll_home_url( $slug ), PHP_URL_PATH ) );
+
+		if ( str_starts_with( $path, $home ) && strlen( $home ) > $matched ) {
+			$language = (string) $slug;
+			$matched  = strlen( $home );
+		}
+	}
+
+	return $language;
 }
 
 /**

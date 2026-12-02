@@ -198,9 +198,10 @@ final class Unit {
 	 */
 	public function get_amenities(): array {
 		$amenities = array();
+		$is_office = core_is_office_type( (string) $this->get_unit_type() );
 
 		$beds = (string) $this->get_field( 'bedrooms' );
-		if ( '' !== $beds ) {
+		if ( ! $is_office && '' !== $beds ) {
 			$amenities[] = array(
 				'icon'  => THEME_URL . '/assets/img/bed.svg',
 				'value' => 0 === (int) $beds
@@ -211,7 +212,7 @@ final class Unit {
 		}
 
 		$baths = $this->get_baths();
-		if ( 0 < $baths ) {
+		if ( ! $is_office && 0 < $baths ) {
 			$amenities[] = array(
 				'icon'  => THEME_URL . '/assets/img/bath.svg',
 				'value' => ( 1 === $baths )
@@ -499,8 +500,9 @@ final class Unit {
 	public static function build_amenities( array $unit = array() ): array {
 		$beds      = (string) ( $unit['bedrooms'] ?? '' );
 		$amenities = array();
+		$is_office = core_is_office_type( (string) ( $unit['unit_type'] ?? '' ) );
 
-		if ( '' !== $beds ) {
+		if ( ! $is_office && '' !== $beds ) {
 			$amenities[] = array(
 				'icon'  => THEME_URL . '/assets/img/bed.svg',
 				'value' => 0 === (int) $beds
@@ -511,7 +513,7 @@ final class Unit {
 		}
 
 		$baths = (int) ( $unit['bathrooms'] ?? 0 );
-		if ( 0 < $baths ) {
+		if ( ! $is_office && 0 < $baths ) {
 			$amenities[] = array(
 				'icon'  => THEME_URL . '/assets/img/bath.svg',
 				'value' => 1 === $baths
