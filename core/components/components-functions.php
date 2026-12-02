@@ -108,21 +108,22 @@ function core_home_url( string $path = '' ): string {
 }
 
 /**
- * Get current language
+ * Current language, the default one where the request carries none
  *
  * @return string
  */
 function core_get_current_language(): string {
-	$current_language = 'en';
+	$current_language = '';
+
 	if ( function_exists( 'pll_current_language' ) ) {
-		$current_language = pll_current_language();
+		$current_language = (string) pll_current_language();
 	}
 
 	if ( '' === $current_language && function_exists( 'pll_default_language' ) ) {
 		$current_language = (string) pll_default_language( 'slug' );
 	}
 
-	return $current_language;
+	return '' === $current_language ? 'en' : $current_language;
 }
 
 /**
