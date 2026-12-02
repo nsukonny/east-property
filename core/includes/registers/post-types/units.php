@@ -41,7 +41,6 @@ function register_units_post_type(): void {
 			'editor',
 			'excerpt',
 			'author',
-			'thumbnail',
 			'revisions',
 			'custom-fields',
 		),

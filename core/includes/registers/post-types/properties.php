@@ -39,7 +39,6 @@ function register_property_post_type(): void {
 			'editor',
 			'excerpt',
 			'author',
-			'thumbnail',
 			'revisions',
 			'custom-fields',
 		),
