@@ -126,6 +126,34 @@ function core_get_current_language(): string {
 }
 
 /**
+ * Language an url belongs to, empty when it belongs to none of them
+ *
+ * @param string $url Url or path on this site.
+ *
+ * @return string
+ */
+function core_language_from_url( string $url ): string {
+	if ( '' === $url || ! function_exists( 'pll_languages_list' ) || ! function_exists( 'pll_home_url' ) ) {
+		return '';
+	}
+
+	$path     = trailingslashit( (string) wp_parse_url( $url, PHP_URL_PATH ) );
+	$language = '';
+	$matched  = 0;
+
+	foreach ( (array) pll_languages_list() as $slug ) {
+		$home = trailingslashit( (string) wp_parse_url( pll_home_url( $slug ), PHP_URL_PATH ) );
+
+		if ( str_starts_with( $path, $home ) && strlen( $home ) > $matched ) {
+			$language = (string) $slug;
+			$matched  = strlen( $home );
+		}
+	}
+
+	return $language;
+}
+
+/**
  * Keep the account area out of every shared cache.
  *
  * The account template serves personal broker data to signed-in visitors and a
