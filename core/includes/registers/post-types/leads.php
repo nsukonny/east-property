@@ -36,7 +36,19 @@ function register_post_type_leads(): void {
 		'publicly_queryable'  => false,
 		'capability_type'     => 'post',
 		'map_meta_cap'        => true,
-		'capabilities'        => array( 'create_posts' => 'do_not_allow' ),
+		'capabilities'        => array(
+			'create_posts'           => 'do_not_allow',
+			'edit_posts'             => 'manage_options',
+			'edit_others_posts'      => 'manage_options',
+			'edit_private_posts'     => 'manage_options',
+			'edit_published_posts'   => 'manage_options',
+			'publish_posts'          => 'manage_options',
+			'read_private_posts'     => 'manage_options',
+			'delete_posts'           => 'manage_options',
+			'delete_others_posts'    => 'manage_options',
+			'delete_private_posts'   => 'manage_options',
+			'delete_published_posts' => 'manage_options',
+		),
 	);
 
 	register_post_type( 'lead', $args );

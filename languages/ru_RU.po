@@ -3401,3 +3401,23 @@ msgstr "Источник"
 #: core/components/lead-widget/functions.php
 msgid "Open the lead"
 msgstr "Открыть заявку"
+
+#: core/components/lead-widget/functions.php
+msgid "Export to CSV"
+msgstr "Выгрузить в CSV"
+
+#: core/components/lead-widget/functions.php
+msgid "Date"
+msgstr "Дата"
+
+#: core/components/lead-widget/functions.php
+msgid "Fill time, s"
+msgstr "Заполнение, с"
+
+#: core/components/lead-widget/functions.php
+msgid "You are not allowed to export leads."
+msgstr "У вас нет прав на выгрузку заявок."
+
+#: core/components/lead-widget/functions.php
+msgid "Too many requests. Please try again later."
+msgstr "Слишком много заявок. Попробуйте позже."

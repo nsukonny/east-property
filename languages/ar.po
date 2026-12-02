@@ -3403,3 +3403,23 @@ msgstr "المصدر"
 #: core/components/lead-widget/functions.php
 msgid "Open the lead"
 msgstr "فتح الطلب"
+
+#: core/components/lead-widget/functions.php
+msgid "Export to CSV"
+msgstr "تصدير إلى CSV"
+
+#: core/components/lead-widget/functions.php
+msgid "Date"
+msgstr "التاريخ"
+
+#: core/components/lead-widget/functions.php
+msgid "Fill time, s"
+msgstr "زمن التعبئة بالثواني"
+
+#: core/components/lead-widget/functions.php
+msgid "You are not allowed to export leads."
+msgstr "ليست لديك صلاحية تصدير الطلبات."
+
+#: core/components/lead-widget/functions.php
+msgid "Too many requests. Please try again later."
+msgstr "عدد الطلبات كبير جدًا. يرجى المحاولة لاحقًا."

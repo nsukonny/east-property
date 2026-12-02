@@ -3377,3 +3377,23 @@ msgstr "स्रोत"
 #: core/components/lead-widget/functions.php
 msgid "Open the lead"
 msgstr "लीड खोलें"
+
+#: core/components/lead-widget/functions.php
+msgid "Export to CSV"
+msgstr "CSV में निर्यात करें"
+
+#: core/components/lead-widget/functions.php
+msgid "Date"
+msgstr "दिनांक"
+
+#: core/components/lead-widget/functions.php
+msgid "Fill time, s"
+msgstr "भरने का समय, सेकंड"
+
+#: core/components/lead-widget/functions.php
+msgid "You are not allowed to export leads."
+msgstr "आपको लीड निर्यात करने की अनुमति नहीं है।"
+
+#: core/components/lead-widget/functions.php
+msgid "Too many requests. Please try again later."
+msgstr "बहुत अधिक अनुरोध। कृपया बाद में प्रयास करें।"

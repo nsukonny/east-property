@@ -58,6 +58,85 @@ function core_render_lead_widget(): void {
 add_action( 'wp_footer', 'core_render_lead_widget', 5 );
 
 /**
+ * Visitor address, taken from behind the proxy when the request came through a known one.
+ *
+ * Russian traffic reaches the origin through the Moscow reverse proxy. Its own address
+ * stands for every visitor from that country at once, so a request that carries no
+ * forwarded address is reported as unknown rather than counted against the whole route.
+ *
+ * @return string Empty when the visitor cannot be told apart from the rest.
+ */
+function core_lead_client_ip(): string {
+	$remote = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : '';
+
+	if ( ! in_array( $remote, (array) apply_filters( 'core_trusted_proxies', array( '200.165.225.181' ) ), true ) ) {
+		return $remote;
+	}
+
+	$forwarded = isset( $_SERVER['HTTP_X_FORWARDED_FOR'] )
+		? explode( ',', (string) wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) )
+		: array();
+
+	return trim( (string) reset( $forwarded ) );
+}
+
+/**
+ * Count this request against the hourly allowance of its visitor.
+ *
+ * The counter lives in the object cache, so a full cache flush clears it: the limit
+ * holds back a flood, it is not an audit of who sent what.
+ *
+ * @return bool Whether the allowance is already spent.
+ */
+function core_lead_rate_exceeded(): bool {
+	$limit = (int) apply_filters( 'core_lead_hourly_limit', 10 );
+	$ip    = core_lead_client_ip();
+
+	if ( 1 > $limit || '' === $ip ) {
+		return false;
+	}
+
+	$key  = 'lead_rate_' . md5( $ip . wp_salt() );
+	$sent = (int) get_transient( $key );
+
+	if ( $sent >= $limit ) {
+		return true;
+	}
+
+	set_transient( $key, $sent + 1, HOUR_IN_SECONDS );
+
+	return false;
+}
+
+/**
+ * Lead with the same number left a moment ago.
+ *
+ * @param string $phone Formatted number.
+ *
+ * @return int
+ */
+function core_lead_recent_duplicate( string $phone ): int {
+	global $wpdb;
+
+	$window = (int) apply_filters( 'core_lead_duplicate_window', 15 * MINUTE_IN_SECONDS );
+
+	if ( 1 > $window || '' === $phone ) {
+		return 0;
+	}
+
+	return (int) $wpdb->get_var(
+		$wpdb->prepare(
+			"SELECT p.ID FROM {$wpdb->posts} p
+			INNER JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_lead_phone'
+			WHERE p.post_type = 'lead' AND m.meta_value = %s AND p.post_date_gmt > %s
+			LIMIT 1",
+			$phone,
+			gmdate( 'Y-m-d H:i:s', time() - $window )
+		)
+	);
+}
+
+/**
  * Store a request from the widget as a lead.
  *
  * @return void
@@ -69,6 +148,12 @@ function ajax_add_lead(): void {
 
 	if ( '' !== $trap ) {
 		wp_send_json_success( array( 'message' => __( 'Thank you! We will call you back shortly.', 'east-property' ) ) );
+
+		return;
+	}
+
+	if ( core_lead_rate_exceeded() ) {
+		wp_send_json_error( array( 'message' => __( 'Too many requests. Please try again later.', 'east-property' ) ) );
 
 		return;
 	}
@@ -93,6 +178,12 @@ function ajax_add_lead(): void {
 		return;
 	}
 
+	if ( 0 < core_lead_recent_duplicate( $phone ) ) {
+		wp_send_json_success( array( 'message' => __( 'Thank you! We will call you back shortly.', 'east-property' ) ) );
+
+		return;
+	}
+
 	$unit_id     = absint( $_POST['lead_unit_id'] ?? 0 );
 	$property_id = absint( $_POST['lead_property_id'] ?? 0 );
 	$campaign    = json_decode( (string) wp_unslash( $_POST['lead_campaign'] ?? '[]' ), true );
@@ -104,10 +195,11 @@ function ajax_add_lead(): void {
 			'post_content' => $comment,
 			'post_type'    => 'lead',
 			'post_status'  => 'publish',
-		)
+		),
+		true
 	);
 
-	if ( is_wp_error( $post_id ) ) {
+	if ( is_wp_error( $post_id ) || 1 > (int) $post_id ) {
 		wp_send_json_error( array( 'message' => __( 'Something went wrong. Please try again later.', 'east-property' ) ) );
 
 		return;
@@ -353,3 +445,166 @@ function core_lead_admin_column( string $column, int $post_id ): void {
 }
 
 add_action( 'manage_lead_posts_custom_column', 'core_lead_admin_column', 10, 2 );
+
+/**
+ * Link to the export of the leads the list is showing.
+ *
+ * @return string
+ */
+function core_lead_export_url(): string {
+	$args = array( 'action' => 'export_leads' );
+
+	foreach ( array( 's', 'm', 'post_status' ) as $key ) {
+		if ( ! empty( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) ) {
+			$args[ $key ] = sanitize_text_field( wp_unslash( $_GET[ $key ] ) );
+		}
+	}
+
+	return wp_nonce_url( add_query_arg( $args, admin_url( 'admin-post.php' ) ), 'export_leads' );
+}
+
+/**
+ * Export button beside the filters of the leads list.
+ *
+ * @param string $which Half of the table the row belongs to.
+ *
+ * @return void
+ */
+function core_lead_export_button( string $which ): void {
+	$screen = get_current_screen();
+
+	if ( 'top' !== $which || null === $screen || 'lead' !== $screen->post_type ) {
+		return;
+	}
+
+	echo '<div class="alignleft actions"><a class="button" href="' . esc_url( core_lead_export_url() ) . '">'
+		 . esc_html__( 'Export to CSV', 'east-property' ) . '</a></div>';
+}
+
+add_action( 'manage_posts_extra_tablenav', 'core_lead_export_button' );
+
+/**
+ * Keep a value a spreadsheet would otherwise run as a formula.
+ *
+ * @param mixed $value Cell of the export.
+ *
+ * @return string
+ */
+function core_lead_export_cell( $value ): string {
+	$value = (string) $value;
+
+	return 1 === preg_match( '/^[=+\-@\t\r]/', $value ) ? "'" . $value : $value;
+}
+
+/**
+ * One line of the export.
+ *
+ * @param WP_Post $lead Lead.
+ *
+ * @return string[]
+ */
+function core_lead_export_row( WP_Post $lead ): array {
+	$subject_id = (int) ( get_post_meta( $lead->ID, '_lead_unit_id', true )
+						  ?: get_post_meta( $lead->ID, '_lead_property_id', true ) );
+
+	$source = array();
+	foreach ( (array) get_post_meta( $lead->ID, '_lead_campaign', true ) as $key => $value ) {
+		$source[] = $key . '=' . $value;
+	}
+
+	return array_map(
+		'core_lead_export_cell',
+		array(
+			$lead->post_date,
+			(string) get_post_meta( $lead->ID, '_lead_name', true ),
+			(string) get_post_meta( $lead->ID, '_lead_phone', true ),
+			$lead->post_content,
+			0 < $subject_id ? get_the_title( $subject_id ) : '',
+			(string) get_post_meta( $lead->ID, '_lead_page_url', true ),
+			(string) get_post_meta( $lead->ID, '_lead_language', true ),
+			implode( ', ', $source ),
+			(string) get_post_meta( $lead->ID, '_lead_fill_seconds', true ),
+		)
+	);
+}
+
+/**
+ * Hand the leads of the current filter over as a CSV file.
+ *
+ * @return void
+ */
+function core_export_leads(): void {
+	$type = get_post_type_object( 'lead' );
+
+	if ( null === $type || ! current_user_can( $type->cap->edit_posts ) ) {
+		wp_die(
+			esc_html__( 'You are not allowed to export leads.', 'east-property' ),
+			'',
+			array( 'response' => 403 )
+		);
+	}
+
+	check_admin_referer( 'export_leads' );
+
+	$status = isset( $_GET['post_status'] ) ? sanitize_key( wp_unslash( $_GET['post_status'] ) ) : '';
+	$query  = new WP_Query(
+		array(
+			'post_type'      => 'lead',
+			'post_status'    => '' !== $status && 'all' !== $status ? $status : 'any',
+			'posts_per_page' => -1,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+			'no_found_rows'  => true,
+			's'              => isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '',
+			'm'              => isset( $_GET['m'] ) ? absint( $_GET['m'] ) : 0,
+		)
+	);
+
+	$subjects = array();
+	foreach ( $query->posts as $lead ) {
+		$subject = (int) ( get_post_meta( $lead->ID, '_lead_unit_id', true )
+						   ?: get_post_meta( $lead->ID, '_lead_property_id', true ) );
+
+		if ( 0 < $subject ) {
+			$subjects[] = $subject;
+		}
+	}
+
+	if ( ! empty( $subjects ) ) {
+		_prime_post_caches( array_unique( $subjects ), false, false );
+	}
+
+	nocache_headers();
+	header( 'Content-Type: text/csv; charset=utf-8' );
+	header( 'Content-Disposition: attachment; filename=leads-' . gmdate( 'Y-m-d' ) . '.csv' );
+
+	$out = fopen( 'php://output', 'w' );
+	fwrite( $out, "\xEF\xBB\xBF" );
+	fputcsv(
+		$out,
+		array(
+			__( 'Date', 'east-property' ),
+			__( 'Name', 'east-property' ),
+			__( 'Phone', 'east-property' ),
+			__( 'Comment', 'east-property' ),
+			__( 'Listing', 'east-property' ),
+			__( 'Page', 'east-property' ),
+			__( 'Language', 'east-property' ),
+			__( 'Source', 'east-property' ),
+			__( 'Fill time, s', 'east-property' ),
+		),
+		';',
+		'"',
+		'',
+		"\r\n"
+	);
+
+	foreach ( $query->posts as $lead ) {
+		fputcsv( $out, core_lead_export_row( $lead ), ';', '"', '', "\r\n" );
+	}
+
+	fclose( $out );
+	exit;
+}
+
+add_action( 'admin_post_export_leads', 'core_export_leads' );

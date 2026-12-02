@@ -3378,3 +3378,23 @@ msgstr "来源"
 #: core/components/lead-widget/functions.php
 msgid "Open the lead"
 msgstr "打开线索"
+
+#: core/components/lead-widget/functions.php
+msgid "Export to CSV"
+msgstr "导出为 CSV"
+
+#: core/components/lead-widget/functions.php
+msgid "Date"
+msgstr "日期"
+
+#: core/components/lead-widget/functions.php
+msgid "Fill time, s"
+msgstr "填写用时（秒）"
+
+#: core/components/lead-widget/functions.php
+msgid "You are not allowed to export leads."
+msgstr "您没有导出申请的权限。"
+
+#: core/components/lead-widget/functions.php
+msgid "Too many requests. Please try again later."
+msgstr "提交过于频繁，请稍后再试。"

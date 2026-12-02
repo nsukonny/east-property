@@ -3375,3 +3375,23 @@ msgstr ""
 #: core/components/lead-widget/functions.php
 msgid "Open the lead"
 msgstr ""
+
+#: core/components/lead-widget/functions.php
+msgid "Export to CSV"
+msgstr ""
+
+#: core/components/lead-widget/functions.php
+msgid "Date"
+msgstr ""
+
+#: core/components/lead-widget/functions.php
+msgid "Fill time, s"
+msgstr ""
+
+#: core/components/lead-widget/functions.php
+msgid "You are not allowed to export leads."
+msgstr ""
+
+#: core/components/lead-widget/functions.php
+msgid "Too many requests. Please try again later."
+msgstr ""
