@@ -6,10 +6,12 @@
 $lead_unit_id     = is_singular( 'unit' ) ? get_queried_object_id() : 0;
 $lead_property_id = is_singular( 'property' ) ? get_queried_object_id() : 0;
 $lead_campaign    = core_lead_campaign_params();
+$lead_label       = __( 'Request a call', 'east-property' );
 ?>
-<button type="button" class="lead-launcher" data-modal-open="lead-modal" data-lead-launcher>
+<button type="button" class="lead-launcher" data-modal-open="lead-modal" data-lead-launcher
+		aria-label="<?php echo esc_attr( $lead_label ); ?>">
 	<img src="<?php echo esc_url( THEME_URL . '/assets/img/call.svg' ); ?>" width="24" height="24" alt=""/>
-	<span><?php esc_html_e( 'Request a call', 'east-property' ); ?></span>
+	<span><?php echo esc_html( $lead_label ); ?></span>
 </button>
 
 <div class="modal-wrapper lead-modal" data-modal-id="lead-modal">
