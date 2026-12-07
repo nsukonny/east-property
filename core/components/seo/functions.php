@@ -393,6 +393,7 @@ add_filter( 'wpseo_sitemap_http_headers', 'core_sitemap_cache_headers' );
  */
 function core_get_listing_filter_params(): array {
 	return array(
+		'country',
 		'location',
 		'developer',
 		'beds',
@@ -568,7 +569,17 @@ function core_locations_with_projects(): array {
 		? $wpdb->get_col( $sql )
 		: $wpdb->get_col( $wpdb->prepare( $sql, $params ) );
 
-	$known[ $cache_key ] = array_map( 'intval', (array) $rows );
+	$filled = array();
+
+	foreach ( array_map( 'intval', (array) $rows ) as $term_id ) {
+		$filled[ $term_id ] = true;
+
+		foreach ( (array) get_ancestors( $term_id, 'location', 'taxonomy' ) as $ancestor ) {
+			$filled[ (int) $ancestor ] = true;
+		}
+	}
+
+	$known[ $cache_key ] = array_keys( $filled );
 
 	return $known[ $cache_key ];
 }
@@ -777,7 +788,7 @@ function core_paginated_listing( string $template ): ?array {
 
 		case 'page-properties.php':
 		case 'taxonomy-location.php':
-			$properties = get_properties( $per_page );
+			$properties = get_properties( $per_page, false, core_properties_listing_args( core_queried_location_scope() ) );
 			$listing    = array(
 				'items'    => $properties['items'] ?? array(),
 				'total'    => (int) ( $properties['total'] ?? 0 ),
@@ -847,6 +858,21 @@ function core_paginated_listing_template( ?string $template = null ): string {
 	}
 
 	return $stored;
+}
+
+/**
+ * Listing scope of the location archive being rendered.
+ *
+ * @return array Empty on any other request.
+ */
+function core_queried_location_scope(): array {
+	$term = is_tax( 'location' ) ? get_queried_object() : null;
+
+	if ( ! $term instanceof WP_Term ) {
+		return array();
+	}
+
+	return array( 'location' => (string) $term->slug );
 }
 
 /**
@@ -1289,3 +1315,49 @@ function core_twitter_gallery_image( string $image ): string {
 }
 
 add_filter( 'wpseo_twitter_image', 'core_twitter_gallery_image' );
+
+/**
+ * Pagination links for location archives, from the listing's own paging.
+ *
+ * Yoast counts pages by the main query, which on these archives has nothing to
+ * do with the listing: rel=next pointed at page two from every page, including
+ * page two itself, and rel=prev was never printed at all.
+ *
+ * @param string $url   Address Yoast built.
+ * @param string $which prev or next.
+ *
+ * @return string Empty string drops the link.
+ */
+function core_location_adjacent_rel_url( $url, $which ) {
+	if ( ! is_tax( 'location' ) ) {
+		return $url;
+	}
+
+	$term = get_queried_object();
+
+	if ( ! $term instanceof WP_Term ) {
+		return '';
+	}
+
+	$per_page = max( 1, (int) ( defined( 'PROPERTIES_PER_PAGE' ) ? PROPERTIES_PER_PAGE : 20 ) );
+
+	$listing = get_properties( $per_page, false, core_properties_listing_args( core_queried_location_scope() ) );
+
+	$pages   = (int) ceil( (int) ( $listing['total'] ?? 0 ) / $per_page );
+	$current = max( 1, pagination_get_current_page() );
+	$target  = 'next' === $which ? $current + 1 : $current - 1;
+
+	if ( 1 > $target || $target > $pages ) {
+		return '';
+	}
+
+	$base = get_term_link( $term );
+
+	if ( ! is_string( $base ) || '' === $base ) {
+		return '';
+	}
+
+	return 1 === $target ? $base : trailingslashit( $base ) . 'page-' . $target . '/';
+}
+
+add_filter( 'wpseo_adjacent_rel_url', 'core_location_adjacent_rel_url', 10, 2 );
