@@ -604,6 +604,10 @@ function core_handle_account_register(): void {
 		show_notify_error( 'account?tab=register', 'security_error' );
 	}
 
+    if (mb_strlen( $_POST['first_name'] ) > 80 || ! preg_match( "/^[\p{L}\p{M}][\p{L}\p{M} '\x{2019}\-]*$/u", $_POST['first_name'] )) {
+        show_notify_error( 'account?tab=register', 'security_error' );
+    }
+
 	$email         = sanitize_email( wp_unslash( $_POST['user_email'] ?? '' ) );
 	$password      = (string) wp_unslash( $_POST['user_password'] ?? '' );
 	$first_name    = sanitize_text_field( wp_unslash( $_POST['first_name'] ?? '' ) );
@@ -1697,7 +1701,17 @@ function send_email_verification_token( WP_User|false $user ): void {
 
 	$verify_email_link = core_home_url( '/account/?verify_email_token=' . $verification_token );
 
-	$html = __( 'Hello ', 'east-property' ) . $user->display_name . '.';
+    if (mb_strlen( $user->display_name ) > 80 || ! preg_match( "/^[\p{L}\p{M}][\p{L}\p{M} '\x{2019}\-]*$/u", $user->display_name )) {
+        show_notify_error( 'account?tab=register', 'security_error' );
+    }
+
+	$display_name = sanitize_text_field( wp_unslash( $user->display_name ) );
+    $display_name = trim( preg_replace(
+                              array( '~(?:https?://|www\.)\S+~iu', "/[^\p{L}\p{M} '\x{2019}\-]/u" ),
+                              '',
+                              $display_name) ?? '' );
+
+	$html = __( 'Hello ', 'east-property' ) . $display_name . '.';
 	$html .= '<br><br>';
 	$html .= __( 'Thank you for registering with', 'east-property' ) . ' ' . PROJECT_NAME . '.';
 	$html .= '<br><br>';
@@ -1718,7 +1732,7 @@ function send_email_verification_token( WP_User|false $user ): void {
 		null,
 		array(
 			'email'   => $user->user_email,
-			'subject' => __( 'Verify your email address', 'east-property' ),
+            'subject' => __( 'Verify your email address on East-Property', 'east-property' ),
 			'content' => $html,
 		)
 	);

@@ -59,6 +59,10 @@ function get_units( $listing_type = '', int $limit = 25, $args = array() ): arra
 	$args['limit']            = $limit;
 	$args['listing_type']     = $listing_type;
 
+	if ( null !== core_request_price_bound( 'min_price' ) || null !== core_request_price_bound( 'max_price' ) ) {
+		$args['currency'] = core_display_currency();
+	}
+
 	$cache_key = core_generate_cache_key(
 		'units',
 		'units_listings',
@@ -139,12 +143,10 @@ function core_query_units( $listing_type, $args ): array {
 	$where  = array( 'u.post_type = %s' );
 	$params = array( 'unit' );
 
-	// Фильтрующее соединение идёт перед цепочкой LEFT JOIN: дописанное после неё
-	// MariaDB применяет поздно, собрав все строки.
-	$country_join = core_country_listing_join( 'u.ID', (string) ( $args['country'] ?? '' ) );
+	$country_where = core_country_listing_where( 'u.ID', (string) ( $args['country'] ?? '' ) );
 
-	if ( '' !== $country_join ) {
-		array_unshift( $joins, $country_join );
+	if ( '' !== $country_where ) {
+		$where[] = $country_where;
 	}
 
 	if ( empty( $args['draft'] ) ) {
@@ -287,8 +289,6 @@ function core_query_units( $listing_type, $args ): array {
 	$location_filter = $args['location'] ?? $_REQUEST['location'] ?? '';
 	$location_filter = is_scalar( $location_filter ) ? (string) $location_filter : '';
 	if ( '' !== $location_filter && 'all' !== $location_filter ) {
-		// По поддереву, а не по одному термину: архив города должен находить
-		// юниты, привязанные только к его районам.
 		$scope_join = core_location_scope_join( 'u.ID', core_location_scope_term( wp_unslash( $location_filter ) ) );
 
 		if ( '' === $scope_join ) {
@@ -298,12 +298,8 @@ function core_query_units( $listing_type, $args ): array {
 		}
 	}
 
-	$filter_min_price = is_numeric( $_REQUEST['min_price'] ?? null )
-		? (int) sanitize_text_field( wp_unslash( $_REQUEST['min_price'] ) )
-		: null;
-	$filter_max_price = is_numeric( $_REQUEST['max_price'] ?? null )
-		? (int) sanitize_text_field( wp_unslash( $_REQUEST['max_price'] ) )
-		: null;
+	$filter_min_price = core_request_price_bound( 'min_price' );
+	$filter_max_price = core_request_price_bound( 'max_price' );
 	$joins[]          = "
 			LEFT JOIN {$wpdb->postmeta} AS pm_price
 				ON pm_price.post_id = u.ID

@@ -48,8 +48,6 @@ function core_read_country_slugs(): array {
 		return array();
 	}
 
-	// Только явный тип: корневой район страной не становится и маршрутов себе
-	// не открывает.
 	$terms = get_terms(
 		array(
 			'taxonomy'   => 'location',
@@ -99,14 +97,12 @@ function core_refresh_country_slugs(): void {
 	}
 
 	update_option( CORE_COUNTRY_SLUGS_OPTION, $fresh, false );
-
-	// Правила перечисляют страны поимённо, поэтому новая страна требует сброса.
-	add_action( 'shutdown', 'flush_rewrite_rules' );
+	delete_option( 'rewrite_rules' );
 }
 
-add_action( 'created_location', 'core_refresh_country_slugs' );
-add_action( 'edited_location', 'core_refresh_country_slugs' );
-add_action( 'delete_location', 'core_refresh_country_slugs' );
+add_action( 'created_location', 'core_refresh_country_slugs', 20 );
+add_action( 'edited_location', 'core_refresh_country_slugs', 20 );
+add_action( 'delete_location', 'core_refresh_country_slugs', 20 );
 
 /**
  * Location term inside a country, by the slug the URL carries.
@@ -221,19 +217,13 @@ add_action(
 		$languages = core_language_rule_pattern();
 
 		$shapes = array(
-			// Хаб страны, страницы вперёд обычной формы.
 			array( '/page-([0-9]+)/?$', 'location=%country%&cur_page=$matches[%1$d]' ),
 			array( '/page/([0-9]+)/?$', 'location=%country%&cur_page=$matches[%1$d]' ),
 			array( '/?$', 'location=%country%' ),
-			// Проект.
 			array( '/project/([^/]+)/?$', 'post_type=property&name=$matches[%1$d]' ),
-			// Юнит внутри проекта.
 			array( '/property/([^/]+)/([^/]+)/?$', 'post_type=unit&project_slug=$matches[%1$d]&name=$matches[%2$d]' ),
-			// Юнит без проекта.
 			array( '/property/([^/]+)/?$', 'post_type=unit&name=$matches[%1$d]' ),
-			// Застройщик.
 			array( '/developers/([^/]+)/?$', 'post_type=developers&name=$matches[%1$d]' ),
-			// Район. Тема листает через page-N, WordPress и Yoast — через page/N.
 			array( '/areas/([^/]+)/page-([0-9]+)/?$', 'location=$matches[%1$d]&cur_page=$matches[%2$d]' ),
 			array( '/areas/([^/]+)/page/([0-9]+)/?$', 'location=$matches[%1$d]&cur_page=$matches[%2$d]' ),
 			array( '/areas/([^/]+)/?$', 'location=$matches[%1$d]' ),
@@ -380,8 +370,6 @@ function core_country_url_mode( string $country ): string {
 		}
 	}
 
-	// Не размеченной стране достаётся умолчание политики, а не прежний
-	// глобальный переключатель: его смысл переносит отдельная миграция.
 	return $country === core_default_country() ? 'none' : 'prefix';
 }
 
@@ -499,8 +487,6 @@ function core_country_canonical_redirect(): void {
 
 	$query = (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_QUERY );
 
-	// Абсолютный адрес: относительный Location ломает сверку в тестах и
-	// вынуждает клиента достраивать хост самому.
 	wp_safe_redirect( user_trailingslashit( $target ) . ( '' === $query ? '' : '?' . $query ), 301 );
 	exit;
 }

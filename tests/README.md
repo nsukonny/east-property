@@ -130,10 +130,10 @@ Pinned with `@group known-issues`; when one is fixed on purpose, update its test
 3. The project type filter compares `meta_value = 'villa'`. Projects saved through the
    ACF checkbox store a serialized array and never match; on the local copy that is
    roughly 1 400 projects of 5 400.
-4. A unit without translations loses its project segment when its link is built while
-   another language is current (ACF resolves the project through `WP_Query`, which
-   Polylang limits to the current language). The short link answers 301, not 404;
-   linked translations are rescued by the sibling fallback.
+4. Fixed 07.12.2026: a unit without translations lost its project segment when its link
+   was built while another language is current (ACF resolves the project through
+   `WP_Query`, which Polylang limits to the current language). The unit's own stored
+   project is now the last fallback; `TranslationsTest` checks the full link.
 
 Found while writing the suite, not pinned by a test:
 

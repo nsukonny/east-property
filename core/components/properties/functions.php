@@ -17,6 +17,10 @@ function get_properties( int $limit = - 1, bool $skip_filters = false, array $ar
 	$args['skip_filters']     = $skip_filters;
 	$args['limit']            = $limit;
 
+	if ( null !== core_request_price_bound( 'min_price' ) || null !== core_request_price_bound( 'max_price' ) ) {
+		$args['currency'] = core_display_currency();
+	}
+
 	$cache_key = core_generate_cache_key(
 		'properties',
 		'properties_listings',
@@ -183,6 +187,10 @@ function core_property_choice_label( string $value ): string {
  */
 function get_map_properties( array $args = array() ): array {
 	$args['current_language'] = core_get_current_language();
+
+	if ( null !== core_request_price_bound( 'min_price' ) || null !== core_request_price_bound( 'max_price' ) ) {
+		$args['currency'] = core_display_currency();
+	}
 
 	$cache_key = core_generate_cache_key(
 		'map_properties',
@@ -395,10 +403,10 @@ function core_query_properties(
 	$where  = array( 'p.post_type = %s' );
 	$params = array( 'property' );
 
-	$country_join = core_country_listing_join( 'p.ID', (string) ( $args['country'] ?? '' ) );
+	$country_where = core_country_listing_where( 'p.ID', (string) ( $args['country'] ?? '' ) );
 
-	if ( '' !== $country_join ) {
-		$joins[] = $country_join;
+	if ( '' !== $country_where ) {
+		$where[] = $country_where;
 	}
 
 	if ( empty( $args['draft'] ) ) {
@@ -491,8 +499,6 @@ function core_query_properties(
 	$location_filter = $args['location'] ?? $_REQUEST['location'] ?? '';
 	$location_filter = is_scalar( $location_filter ) ? (string) $location_filter : '';
 	if ( '' !== $location_filter && 'all' !== $location_filter ) {
-		// По поддереву, а не по одному термину: архив города должен находить
-		// проекты, привязанные только к его районам.
 		$scope_join = core_location_scope_join( 'p.ID', core_location_scope_term( wp_unslash( $location_filter ) ) );
 
 		if ( '' === $scope_join ) {
@@ -510,12 +516,8 @@ function core_query_properties(
 		$where[] = "CAST(COALESCE(pm_units_count.meta_value, '0') AS UNSIGNED) > 0";
 	}
 
-	$filter_min_price = is_numeric( $_REQUEST['min_price'] ?? null )
-		? (int) sanitize_text_field( wp_unslash( $_REQUEST['min_price'] ) )
-		: null;
-	$filter_max_price = is_numeric( $_REQUEST['max_price'] ?? null )
-		? (int) sanitize_text_field( wp_unslash( $_REQUEST['max_price'] ) )
-		: null;
+	$filter_min_price = core_request_price_bound( 'min_price' );
+	$filter_max_price = core_request_price_bound( 'max_price' );
 	if ( ! $skip_filters && ( null !== $filter_min_price || null !== $filter_max_price ) ) {
 		$joins[] = "
 			INNER JOIN {$wpdb->postmeta} AS pm_price

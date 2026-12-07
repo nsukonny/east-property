@@ -76,12 +76,13 @@ function core_unit_filter_ranges( string $post_type, string $language, string $l
 
 	$sql = "
 		SELECT
-			MIN(NULLIF(pm_price.meta_value + 0, 0)) AS price_min,
-			MAX(NULLIF(pm_price.meta_value + 0, 0)) AS price_max,
+			MIN(NULLIF(COALESCE(pm_price_base.meta_value, pm_price.meta_value) + 0, 0)) AS price_min,
+			MAX(NULLIF(COALESCE(pm_price_base.meta_value, pm_price.meta_value) + 0, 0)) AS price_max,
 			MIN(NULLIF(pm_area.meta_value + 0, 0))  AS area_min,
 			MAX(NULLIF(pm_area.meta_value + 0, 0))  AS area_max
 		{$source['sql']}
 			LEFT JOIN {$wpdb->postmeta} pm_price ON pm_price.post_id = u.ID AND pm_price.meta_key = 'price'
+			LEFT JOIN {$wpdb->postmeta} pm_price_base ON pm_price_base.post_id = u.ID AND pm_price_base.meta_key = 'price_base'
 			LEFT JOIN {$wpdb->postmeta} pm_area ON pm_area.post_id = u.ID AND pm_area.meta_key = 'area_size'
 		WHERE u.post_type = %s AND u.post_status = 'publish'
 	";
@@ -238,6 +239,7 @@ function get_search_tabs_data( string $post_type = 'property', string $listing_t
 			'post_type'    => $post_type,
 			'listing_type' => $listing_type,
 			'language'     => $language,
+			'country'      => core_requested_country(),
 		)
 	);
 
@@ -253,7 +255,41 @@ function get_search_tabs_data( string $post_type = 'property', string $listing_t
 		wp_cache_set( $cache_key, $search_tabs_data, 'search_tabs_data', DAY_IN_SECONDS );
 	}
 
-	$memo[ $cache_key ] = $search_tabs_data;
+	$memo[ $cache_key ] = core_search_tabs_in_display_currency( $search_tabs_data );
+
+	return $memo[ $cache_key ];
+}
+
+/**
+ * Put the price filter of cached tab data into the visitor's currency
+ *
+ * @param array $search_tabs_data Tab data with bounds in the base currency.
+ *
+ * @return array
+ */
+function core_search_tabs_in_display_currency( array $search_tabs_data ): array {
+	if ( ! isset( $search_tabs_data['filters']['price'] ) ) {
+		return $search_tabs_data;
+	}
+
+	$price = &$search_tabs_data['filters']['price'];
+
+	/* translators: %s: currency code. */
+	$price['label'] = sprintf( __( 'Price (%s)', 'east-property' ), core_currency_label( core_display_currency() ) );
+
+	foreach ( array( 'min', 'max' ) as $bound ) {
+		if ( isset( $price['options'][ $bound ] ) ) {
+			$price['options'][ $bound ] = core_price_from_base( (int) $price['options'][ $bound ], 'min' === $bound ? 'floor' : 'ceil' );
+		}
+	}
+
+	unset( $price );
+
+	foreach ( (array) ( $search_tabs_data['categories'] ?? array() ) as $key => $category ) {
+		if ( isset( $category['defaults']['price'] ) && is_numeric( $category['defaults']['price'] ) ) {
+			$search_tabs_data['categories'][ $key ]['defaults']['price'] = core_price_from_base( (int) $category['defaults']['price'], 'ceil' );
+		}
+	}
 
 	return $search_tabs_data;
 }
@@ -575,7 +611,6 @@ function core_has_active_result_filters( array $search_by, array $search_tabs_da
 		'baths'         => 'baths',
 	);
 
-	// Страна не числится в search_by: фильтр показывается сам, когда стран больше одной.
 	$country = $_GET['country'] ?? '';
 
 	if ( is_scalar( $country ) && ! in_array( sanitize_text_field( wp_unslash( (string) $country ) ), array( '', 'all' ), true ) ) {
@@ -799,7 +834,7 @@ function core_property_filter_price_range( string $language ): array {
 			SELECT ROUND(SUM(unit_price) / COUNT(*)) AS avg_price
 			FROM (
 				SELECT p.ID AS property_id, u.ID AS unit_id,
-					MAX(COALESCE(NULLIF(pm_price.meta_value, '') + 0, 0)) AS unit_price
+					MAX(COALESCE(NULLIF(COALESCE(pm_price_base.meta_value, pm_price.meta_value), '') + 0, 0)) AS unit_price
 				FROM {$wpdb->postmeta} pm_link
 					JOIN {$wpdb->posts} u
 						ON u.ID = pm_link.post_id AND u.post_type = 'unit' AND u.post_status = 'publish'
@@ -813,6 +848,8 @@ function core_property_filter_price_range( string $language ): array {
 						ON p.ID = tr_m.object_id AND p.post_type = 'property' AND p.post_status = 'publish'
 					LEFT JOIN {$wpdb->postmeta} pm_price
 						ON pm_price.post_id = u.ID AND pm_price.meta_key = 'price'
+					LEFT JOIN {$wpdb->postmeta} pm_price_base
+						ON pm_price_base.post_id = u.ID AND pm_price_base.meta_key = 'price_base'
 					{$language_property}
 					{$language_unit}
 				WHERE pm_link.meta_key = 'property'
@@ -1287,7 +1324,6 @@ function ajax_get_filter_locations(): void {
 		? sanitize_text_field( wp_unslash( (string) $_REQUEST['listing_type'] ) )
 		: '';
 
-	// Прежний район к новой стране не относится, поэтому отметка выбора снимается.
 	unset( $_REQUEST['location'] );
 
 	wp_send_json_success(
@@ -1343,7 +1379,7 @@ function ajax_get_property(): void {
 			array(
 				'total_items'    => $properties['total'] ?? count( $properties ),
 				'items_per_page' => PROPERTIES_PER_PAGE,
-				'current_href'   => $_REQUEST['current_href'],
+				'current_href'   => $_REQUEST['current_href'] ?? '',
 			)
 		);
 	} else {
@@ -1443,7 +1479,7 @@ function ajax_get_unit(): void {
 			array(
 				'total_items'    => $units['total'] ?? count( $units ),
 				'items_per_page' => $posts_per_page,
-				'current_href'   => $_REQUEST['current_href'],
+				'current_href'   => $_REQUEST['current_href'] ?? '',
 			)
 		);
 	} else {

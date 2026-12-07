@@ -64,7 +64,7 @@ final class Property {
 					MIN(CASE WHEN unit_meta.meta_key = 'bathrooms' THEN CAST(unit_meta.meta_value AS UNSIGNED) END) AS min_baths,
 					MAX(CASE WHEN unit_meta.meta_key = 'area_size' THEN CAST(unit_meta.meta_value AS DECIMAL(10,2)) END) AS max_area,
 					MIN(CASE WHEN unit_meta.meta_key = 'area_size' THEN CAST(unit_meta.meta_value AS DECIMAL(10,2)) END) AS min_area,
-					MIN(CASE WHEN unit_meta.meta_key = 'price' THEN NULLIF(CAST(unit_meta.meta_value AS UNSIGNED), 0) END) AS min_price
+					MIN(CASE WHEN unit_meta.meta_key = 'price' THEN NULLIF(CAST(COALESCE(unit_price_base.meta_value, unit_meta.meta_value) AS UNSIGNED), 0) END) AS min_price
 					FROM {$wpdb->posts} unit
 							 INNER JOIN {$wpdb->postmeta} property_meta
 										ON property_meta.post_id = unit.ID
@@ -75,6 +75,9 @@ final class Property {
 							 LEFT JOIN {$wpdb->postmeta} unit_meta
 									   ON unit_meta.post_id = unit.ID
 										   AND unit_meta.meta_key IN ('bedrooms', 'bathrooms', 'area_size', 'price')
+							 LEFT JOIN {$wpdb->postmeta} unit_price_base
+									   ON unit_price_base.post_id = unit.ID
+										   AND unit_price_base.meta_key = 'price_base'
 					WHERE unit.post_type = 'unit'
 					  AND unit.post_status = 'publish'
 					  AND property_meta.meta_value IN (" . implode( ',', array_map( 'intval', $linked_ids ) ) . ")
@@ -483,7 +486,7 @@ final class Property {
 		$grouped_units = array();
 
 		foreach ( $units['items'] as $unit ) {
-			$beds = $unit['bedrooms'];
+			$beds = (string) ( $unit['bedrooms'] ?? '' );
 			if ( ! isset( $grouped_units[ $beds ] ) ) {
 				$grouped_units[ $beds ] = array(
 					'beds'      => $beds,

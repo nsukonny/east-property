@@ -374,17 +374,14 @@ function core_country_location_tt_ids( string $slug ): array {
 }
 
 /**
- * SQL join narrowing a listing to the country the request asks for.
- *
- * Built as one pass with a literal id list: a correlated subquery is evaluated
- * per row on the production MariaDB and has taken listings down before.
+ * SQL condition narrowing a listing to the country the request asks for
  *
  * @param string $column Primary key column of the outer table.
  * @param string $slug   Country slug; the requested one when left out.
  *
  * @return string Empty string when no country filter applies.
  */
-function core_country_listing_join( string $column, string $slug = '' ): string {
+function core_country_listing_where( string $column, string $slug = '' ): string {
 	global $wpdb;
 
 	$slug = '' === $slug ? core_requested_country() : sanitize_title( $slug );
@@ -401,9 +398,11 @@ function core_country_listing_join( string $column, string $slug = '' ): string 
 
 	$in = implode( ',', $tt_ids );
 
-	return "INNER JOIN {$wpdb->term_relationships} AS tr_country
-				ON tr_country.object_id = {$column}
-				AND tr_country.term_taxonomy_id IN ({$in})";
+	return "{$column} IN (
+				SELECT object_id
+				FROM {$wpdb->term_relationships}
+				WHERE term_taxonomy_id IN ({$in})
+			)";
 }
 
 /**
@@ -445,9 +444,6 @@ function core_countries_with_properties(): array {
 		return $slugs;
 	}
 
-	// Термины с проектами берутся как есть, а страна у каждого ищется по
-	// предкам: прежний IF( tt.parent = 0 ... ) знал только два уровня и для
-	// района внутри города возвращал город.
 	$rows = (array) $wpdb->get_col(
 		"SELECT DISTINCT tt.term_id
 		 FROM {$wpdb->term_relationships} AS tr
@@ -516,14 +512,37 @@ function core_country_filter_options(): array {
 }
 
 /**
+ * Put the archive's location into the request before the listing is first asked for
+ *
+ * @return void
+ */
+function core_location_archive_request(): void {
+	$term = is_tax( 'location' ) ? get_queried_object() : null;
+
+	if ( ! $term instanceof WP_Term ) {
+		return;
+	}
+
+	$_REQUEST['location'] = (string) $term->slug;
+	$_GET['location']     = (string) $term->slug;
+}
+
+add_action( 'wp', 'core_location_archive_request' );
+
+/**
  * Country term a post belongs to, through its location.
  *
- * @param int $post_id Unit or property id.
+ * @param int  $post_id Unit or property id.
+ * @param bool $refresh Read the terms again instead of the remembered country.
  *
  * @return WP_Term|null
  */
-function core_post_country( int $post_id ): ?WP_Term {
+function core_post_country( int $post_id, bool $refresh = false ): ?WP_Term {
 	static $known = array();
+
+	if ( $refresh ) {
+		unset( $known[ $post_id ] );
+	}
 
 	if ( array_key_exists( $post_id, $known ) ) {
 		return $known[ $post_id ];
@@ -535,8 +554,6 @@ function core_post_country( int $post_id ): ?WP_Term {
 		: get_term( core_location_country( (int) $terms[0] ), 'location' );
 
 	if ( ! $term instanceof WP_Term ) {
-		// Промах не запоминаем: пермалинк строится раньше привязки терминов,
-		// и запомненный null оставил бы запись без страны до конца запроса.
 		return null;
 	}
 
@@ -753,15 +770,15 @@ function core_location_type_notice(): void {
 add_action( 'admin_notices', 'core_location_type_notice' );
 
 /**
- * Drop what the country list and the tree are remembered in.
+ * Drop the location caches and refresh the country list with its rules.
  *
  * @return void
  */
 function core_location_flush_type_caches(): void {
 	core_location_cache_generation( true );
-	delete_option( CORE_COUNTRY_SLUGS_OPTION );
-	wp_cache_delete( 'countries_filled', 'properties' );
+	wp_cache_delete( core_generate_cache_key( 'countries_filled', 'properties_listings', array() ), 'properties' );
 	clean_term_cache( array(), 'location' );
+	core_refresh_country_slugs();
 }
 
 /**

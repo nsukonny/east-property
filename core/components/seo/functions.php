@@ -571,8 +571,6 @@ function core_locations_with_projects(): array {
 
 	$filled = array();
 
-	// Проекты висят на конечных районах, поэтому город и страна наполнены
-	// своими потомками: иначе их архивы уходят в noindex и из sitemap.
 	foreach ( array_map( 'intval', (array) $rows ) as $term_id ) {
 		$filled[ $term_id ] = true;
 
@@ -790,9 +788,6 @@ function core_paginated_listing( string $template ): ?array {
 
 		case 'page-properties.php':
 		case 'taxonomy-location.php':
-			// Шаблон архива выставляет фильтр у себя внутри, то есть уже после
-			// template_include: здесь область берётся из запрошенного термина,
-			// иначе страницы считались бы по всему каталогу.
 			$properties = get_properties( $per_page, false, core_properties_listing_args( core_queried_location_scope() ) );
 			$listing    = array(
 				'items'    => $properties['items'] ?? array(),
@@ -877,8 +872,6 @@ function core_queried_location_scope(): array {
 		return array();
 	}
 
-	// Один фильтр на все виды, как и в шаблоне архива: он сам матчит термин
-	// вместе с потомками, поэтому страна, город и район считаются одинаково.
 	return array( 'location' => (string) $term->slug );
 }
 
@@ -1348,7 +1341,6 @@ function core_location_adjacent_rel_url( $url, $which ) {
 
 	$per_page = max( 1, (int) ( defined( 'PROPERTIES_PER_PAGE' ) ? PROPERTIES_PER_PAGE : 20 ) );
 
-	// Те же аргументы, что и в шаблоне: ключ кэша совпадает, работа не дублируется.
 	$listing = get_properties( $per_page, false, core_properties_listing_args( core_queried_location_scope() ) );
 
 	$pages   = (int) ceil( (int) ( $listing['total'] ?? 0 ) / $per_page );

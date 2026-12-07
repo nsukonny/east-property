@@ -188,7 +188,7 @@ final class Unit {
 			return '';
 		}
 
-		return core_format_price( core_base_price( (int) $this->get_id(), $price ) );
+		return core_format_price( (float) $price, core_post_currency( (int) $this->get_id() ) );
 	}
 
 	/**
@@ -328,7 +328,13 @@ final class Unit {
 			}
 		}
 
-		return 0;
+		$own = (int) get_post_meta( $id, 'property', true );
+
+		if ( 0 < $own && '' !== $language && function_exists( 'pll_get_post' ) ) {
+			$own = (int) pll_get_post( $own, $language ) ?: $own;
+		}
+
+		return 0 < $own && 'property' === get_post_type( $own ) && 'publish' === get_post_status( $own ) ? $own : 0;
 	}
 
 	/**
