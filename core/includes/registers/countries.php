@@ -277,9 +277,11 @@ function core_country_rule_query( string $query, int $offset ): string {
  * @return array
  */
 function core_country_filter_request( $vars ): array {
+	global $wp;
+
 	$vars = (array) $vars;
 
-	if ( empty( $vars['country'] ) ) {
+	if ( empty( $vars['country'] ) || ! $wp instanceof WP || ! preg_match( '/(^|&)country=/', (string) $wp->matched_query ) ) {
 		return $vars;
 	}
 

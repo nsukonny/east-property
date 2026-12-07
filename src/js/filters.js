@@ -140,6 +140,8 @@ const initSearchResultsFilters = async () => {
 		if (textSpan) textSpan.textContent = getLabelByValue('location', 'all')
 	}
 
+	let locationRequest = null
+
 	/**
 	 * Перечитать районы выбранной страны.
 	 *
@@ -148,6 +150,11 @@ const initSearchResultsFilters = async () => {
 	 */
 	const reloadLocationOptions = async (country) => {
 		if (!locationButton || !filters.location) return
+
+		locationRequest?.abort()
+
+		const request = new AbortController()
+		locationRequest = request
 
 		const body = new FormData()
 		body.append('action', 'get_filter_locations')
@@ -160,8 +167,10 @@ const initSearchResultsFilters = async () => {
 		locationButton.setAttribute('aria-busy', 'true')
 
 		try {
-			const response = await fetch(ajax_object.ajax_url, {method: 'POST', body})
+			const response = await fetch(ajax_object.ajax_url, {method: 'POST', body, signal: request.signal})
 			const payload = await response.json()
+
+			if (locationRequest !== request) return
 
 			if (payload?.success && Array.isArray(payload.data?.options)) {
 				filters.location.options = payload.data.options
@@ -171,7 +180,10 @@ const initSearchResultsFilters = async () => {
 		} catch (error) {
 			// Оставляем прежний список: устаревший лучше пустого.
 		} finally {
-			locationButton.removeAttribute('aria-busy')
+			if (locationRequest === request) {
+				locationRequest = null
+				locationButton.removeAttribute('aria-busy')
+			}
 		}
 	}
 

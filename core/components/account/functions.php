@@ -604,9 +604,10 @@ function core_handle_account_register(): void {
 		show_notify_error( 'account?tab=register', 'security_error' );
 	}
 
-    if (mb_strlen( $_POST['first_name'] ) > 80 || ! preg_match( "/^[\p{L}\p{M}][\p{L}\p{M} '\x{2019}\-]*$/u", $_POST['first_name'] )) {
-        show_notify_error( 'account?tab=register', 'security_error' );
-    }
+	$raw_first_name = (string) wp_unslash( $_POST['first_name'] ?? '' );
+	if ( mb_strlen( $raw_first_name ) > 80 || ! preg_match( "/^[\p{L}\p{M}][\p{L}\p{M} '\x{2019}\-]*$/u", $raw_first_name ) ) {
+		show_notify_error( 'account?tab=register', 'security_error' );
+	}
 
 	$email         = sanitize_email( wp_unslash( $_POST['user_email'] ?? '' ) );
 	$password      = (string) wp_unslash( $_POST['user_password'] ?? '' );
