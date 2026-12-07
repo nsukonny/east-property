@@ -158,7 +158,6 @@ const initSearchResultsFilters = async () => {
 
 		const body = new FormData()
 		body.append('action', 'get_filter_locations')
-		body.append('_ajax_nonce', ajax_object._ajax_nonce)
 		body.append('country', country)
 
 		const listingType = document.querySelector('.results-filters-items input[name="listing_type"]')

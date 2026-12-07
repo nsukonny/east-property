@@ -37,8 +37,6 @@ $is_filtered   = 'true' === ( $_GET['filtered'] ?? '' ) || core_has_active_resul
 		<input type="hidden" name="action" value="get_<?php echo $post_type; ?>">
 		<input type="hidden" name="listing_type" value="<?php echo esc_attr( $listing_type ); ?>">
 		<?php
-		wp_nonce_field( 'filterjdj3' );
-
 		foreach ( $default_filters as $filter_key => $filter_value ) {
 			?>
 			<input type="hidden" name="<?php echo esc_attr( $filter_key ); ?>"

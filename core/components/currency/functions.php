@@ -2,7 +2,7 @@
 /**
  * Currencies of the countries the catalogue covers.
  *
- * AED, SAR, OMR and USD are all pegged to the dollar, so the rates are fixed
+ * AED, SAR, OMR, QAR and USD are all pegged to the dollar, so the rates are fixed
  * numbers rather than a feed: nothing to fetch, nothing to cache, nothing to
  * fall back on when the feed is down.
  */
@@ -27,6 +27,7 @@ function core_country_currency( string $country ): string {
 		'uae'          => 'AED',
 		'saudi-arabia' => 'SAR',
 		'oman'         => 'OMR',
+		'qatar'        => 'QAR',
 	);
 
 	$term = '' === $country ? false : get_term_by( 'slug', $country, 'location' );
@@ -61,6 +62,7 @@ function core_currency_rates(): array {
 		'AED' => 1.0,
 		'SAR' => 0.97933,
 		'OMR' => 9.55130,
+		'QAR' => 1.00893,
 		'USD' => 3.67250,
 	);
 
@@ -191,6 +193,7 @@ function core_currency_label( string $code ): string {
 		'AED' => __( 'AED', 'east-property' ),
 		'SAR' => __( 'SAR', 'east-property' ),
 		'OMR' => __( 'OMR', 'east-property' ),
+		'QAR' => __( 'QAR', 'east-property' ),
 		'USD' => __( 'USD', 'east-property' ),
 	);
 

@@ -98,13 +98,10 @@ const initSearch = (button) => {
 	const searchInput = dropdown.querySelector('.dropdown-search input')
 	if (!searchInput) return
 
-	const options = dropdown.querySelectorAll('.dropdown-option')
-	if (!options.length) return
-
 	searchInput.addEventListener('input', () => {
 		const searchValue = searchInput.value.toLowerCase()
 
-		options.forEach(option => {
+		dropdown.querySelectorAll('.dropdown-option').forEach(option => {
 			const optionText = option.textContent.toLowerCase()
 
 			if (optionText.includes(searchValue)) {

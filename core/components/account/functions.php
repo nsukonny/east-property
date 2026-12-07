@@ -1009,8 +1009,40 @@ function core_validate_property_translation(
 		}
 	}
 
+	$location_id = absint( $property_data['location_id'] ?? 0 );
+	$location    = $location_id > 0 ? get_term( $location_id, 'location' ) : null;
+	if ( $location_id > 0 && ( ! $location instanceof WP_Term || core_location_is_country( $location_id ) ) ) {
+		$errors[] = $shared['location_id'];
+	}
+
 	return $errors;
 }
+
+/**
+ * Locations of the country picked in the project form.
+ *
+ * @return void
+ */
+function core_ajax_account_locations(): void {
+	check_ajax_referer( 'get_filtered_properties' );
+
+	if ( ! is_user_logged_in() ) {
+		wp_send_json_error( null, 403 );
+	}
+
+	$options = array();
+
+	foreach ( core_country_location_choices( absint( $_POST['country_id'] ?? 0 ) ) as $id => $name ) {
+		$options[] = array(
+			'id'   => $id,
+			'name' => $name,
+		);
+	}
+
+	wp_send_json_success( array( 'options' => $options ) );
+}
+
+add_action( 'wp_ajax_core_account_locations', 'core_ajax_account_locations' );
 
 /**
  * Insert or update the property translation for the given language.

@@ -47,6 +47,11 @@
  * wp tools clone-language --locale=de_DE --dry-run
  * wp tools clone-language --locale=de_DE --limit=50
  * wp tools clone-language --locale=de_DE --post-type=property --yes
+ *
+ * Usage of the seeding of GCC countries, cities and areas (data/locations-gcc.json):
+ *
+ * wp tools seed-locations --dry-run
+ * wp tools seed-locations --countries=qatar
  */
 
 require_once get_stylesheet_directory() . '/core/includes/tools/class-tool-property-importer.php';
@@ -63,6 +68,7 @@ require_once get_stylesheet_directory() . '/core/includes/tools/class-tool-menu-
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once get_stylesheet_directory() . '/core/includes/tools/class-tool-cache-warmer.php';
 	require_once get_stylesheet_directory() . '/core/includes/tools/class-tool-unit-floor-cleaner.php';
+	require_once get_stylesheet_directory() . '/core/includes/tools/class-tool-location-seeder.php';
 	require_once get_stylesheet_directory() . '/core/includes/tools/class-tool-cli.php';
 	Tools\CLI::register();
 }

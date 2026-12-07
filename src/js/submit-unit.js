@@ -3,7 +3,89 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	initFormInteractions();
 	initFormValidation();
+	initCountryLocations();
 });
+
+/**
+ * Refill every locale's location dropdown with the locations of the picked country.
+ */
+const initCountryLocations = () => {
+	const form = document.querySelector('.submit-unit-form');
+	const countryDropdowns = form?.querySelectorAll('.dropdown[data-lang-sync="country_id"]') ?? [];
+	if (!countryDropdowns.length) return;
+
+	const locationDropdowns = form.querySelectorAll('.dropdown[data-lang-sync="location_id"]');
+	const hiddenOf = dropdown => dropdown.parentElement.querySelector('input[type="hidden"]');
+
+	let current = hiddenOf(countryDropdowns[0])?.value ?? '';
+	let request = null;
+
+	const fill = options => {
+		locationDropdowns.forEach(dropdown => {
+			const hidden = hiddenOf(dropdown);
+			const title = dropdown.querySelector('.dropdown-title');
+			const search = dropdown.querySelector('.dropdown-search-input');
+
+			dropdown.querySelector('.dropdown-inner')?.replaceChildren(...options.map(({id, name}) => {
+				const option = document.createElement('button');
+				option.type = 'button';
+				option.className = 'dropdown-option';
+				option.dataset.value = id;
+				option.textContent = name;
+
+				return option;
+			}));
+
+			if (title) title.textContent = dropdown.dataset.placeholder || '';
+			if (search) search.value = '';
+			if (!hidden) return;
+
+			hidden.value = '';
+			hidden.dispatchEvent(new Event('input', {bubbles: true}));
+			hidden.dispatchEvent(new Event('change', {bubbles: true}));
+		});
+	};
+
+	const reload = async countryId => {
+		request?.abort();
+
+		const own = new AbortController();
+		request = own;
+
+		const body = new FormData();
+		body.append('action', 'core_account_locations');
+		body.append('_ajax_nonce', ajax_object._ajax_nonce);
+		body.append('country_id', countryId);
+
+		locationDropdowns.forEach(dropdown => dropdown.setAttribute('aria-busy', 'true'));
+
+		try {
+			const response = await fetch(ajax_object.ajax_url, {method: 'POST', body, signal: own.signal});
+			const payload = await response.json();
+
+			if (request !== own) return;
+
+			fill(payload?.success && Array.isArray(payload.data?.options) ? payload.data.options : []);
+		} catch (error) {
+			if (request === own) fill([]);
+		} finally {
+			if (request === own) {
+				request = null;
+				locationDropdowns.forEach(dropdown => dropdown.removeAttribute('aria-busy'));
+			}
+		}
+	};
+
+	countryDropdowns.forEach(dropdown => {
+		dropdown.addEventListener('change', () => {
+			const value = hiddenOf(dropdown)?.value ?? '';
+			if (value === current) return;
+
+			current = value;
+			reload(value);
+		});
+	});
+};
 
 const initFormInteractions = () => {
 	const form = document.querySelector('.submit-unit-form');

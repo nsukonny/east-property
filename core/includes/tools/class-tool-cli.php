@@ -38,6 +38,7 @@ final class CLI {
 		WP_CLI::add_command( 'tools recount-units', array( __CLASS__, 'recount_units' ) );
 		WP_CLI::add_command( 'tools restore-titles', array( __CLASS__, 'restore_titles' ) );
 		WP_CLI::add_command( 'tools setup-countries', array( __CLASS__, 'setup_countries' ) );
+		WP_CLI::add_command( 'tools seed-locations', array( __CLASS__, 'seed_locations' ) );
 		WP_CLI::add_command( 'tools classify-locations', array( __CLASS__, 'classify_locations' ) );
 		WP_CLI::add_command( 'tools migrate-url-policy', array( __CLASS__, 'migrate_url_policy' ) );
 		WP_CLI::add_command( 'tools sync-prices', array( __CLASS__, 'sync_prices' ) );
@@ -3524,6 +3525,105 @@ final class CLI {
 	}
 
 	/**
+	 * Create the countries, cities and areas listed in a seed file.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--file=<path>]
+	 * : JSON seed file. The bundled GCC list by default.
+	 *
+	 * [--countries=<slugs>]
+	 * : Comma-separated country slugs from the file. All of them by default.
+	 *
+	 * [--format=<format>]
+	 * : Report format.
+	 * ---
+	 * default: table
+	 * options:
+	 *   - table
+	 *   - csv
+	 *   - json
+	 * ---
+	 *
+	 * [--dry-run]
+	 * : Only report what would change.
+	 *
+	 * [--yes]
+	 * : Skip the confirmation.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp tools seed-locations --dry-run --allow-root
+	 *     wp tools seed-locations --countries=qatar --allow-root
+	 *
+	 * @param array $args       Positional arguments, unused.
+	 * @param array $assoc_args Flags.
+	 *
+	 * @return void
+	 */
+	public static function seed_locations( array $args, array $assoc_args ): void {
+		$dry_run = (bool) Utils\get_flag_value( $assoc_args, 'dry-run', false );
+		$path    = (string) Utils\get_flag_value( $assoc_args, 'file', get_stylesheet_directory() . '/core/includes/tools/data/locations-gcc.json' );
+		$data    = Location_Seeder::read( $path );
+
+		if ( is_wp_error( $data ) ) {
+			WP_CLI::error( $data->get_error_message() );
+		}
+
+		$only = array_filter( array_map( 'sanitize_title', explode( ',', (string) Utils\get_flag_value( $assoc_args, 'countries', '' ) ) ) );
+
+		if ( ! empty( $only ) ) {
+			$unknown = array_diff( $only, array_keys( $data ) );
+
+			if ( ! empty( $unknown ) ) {
+				WP_CLI::error( sprintf( 'В файле нет стран: %s', implode( ', ', $unknown ) ) );
+			}
+
+			$data = array_intersect_key( $data, array_flip( $only ) );
+		}
+
+		$plan    = ( new Location_Seeder( true ) )->run( $data );
+		$changes = array_filter(
+			$plan,
+			static function ( array $row ): bool {
+				return 'есть' !== $row['action'];
+			}
+		);
+
+		Utils\format_items( (string) Utils\get_flag_value( $assoc_args, 'format', 'table' ), $plan, array( 'country', 'city', 'area', 'action', 'slug' ) );
+
+		WP_CLI::log( sprintf( 'Строк: %d, изменений: %d', count( $plan ), count( $changes ) ) );
+
+		if ( empty( $changes ) ) {
+			WP_CLI::success( 'Всё уже на месте' );
+
+			return;
+		}
+
+		if ( $dry_run ) {
+			WP_CLI::success( 'Сухой прогон, ничего не записано' );
+
+			return;
+		}
+
+		WP_CLI::confirm( sprintf( 'Внести %d изменений в дерево локаций?', count( $changes ) ), $assoc_args );
+
+		$done   = ( new Location_Seeder( false ) )->run( $data );
+		$errors = array_filter(
+			$done,
+			static function ( array $row ): bool {
+				return 0 === strpos( $row['action'], 'ошибка' );
+			}
+		);
+
+		foreach ( $errors as $row ) {
+			WP_CLI::warning( sprintf( '%s / %s / %s: %s', $row['country'], $row['city'], $row['area'], $row['action'] ) );
+		}
+
+		WP_CLI::success( sprintf( 'Готово: изменений %d, ошибок %d', count( $changes ) - count( $errors ), count( $errors ) ) );
+	}
+
+	/**
 	 * Move a location term under another one.
 	 *
 	 * Written straight to the table: wp_update_term() re-derives the slug from
@@ -3567,6 +3667,7 @@ final class CLI {
 			'uae'          => 'United Arab Emirates',
 			'saudi-arabia' => 'Saudi Arabia',
 			'oman'         => 'Oman',
+			'qatar'        => 'Qatar',
 		);
 
 		return $known[ $slug ] ?? ucwords( str_replace( '-', ' ', $slug ) );

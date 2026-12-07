@@ -289,7 +289,7 @@ final class Property {
 	 * @return string
 	 */
 	public function get_ownership_type(): string {
-		return $this->get_field( 'ownership_type' );
+		return $this->get_field( 'ownership_type' ) ?? '';
 	}
 
 	/**

@@ -1,0 +1,1630 @@
+{
+ "_about": "Seed list for wp tools seed-locations: country > city > area. Only name is read; kind, foreign, source, aliases and note document the research of 07.12.2026.",
+ "countries": {
+  "oman": {
+   "name": "Oman",
+   "cities": [
+    {
+     "name": "Muscat",
+     "areas": [
+      {
+       "name": "Al Mouj",
+       "kind": "community",
+       "foreign": "freehold",
+       "aliases": [
+        "Al Mouj Muscat",
+        "The Wave (Almouj)",
+        "The Wave"
+       ],
+       "note": "ITC, Seeb",
+       "source": "https://search.savills.com/om/en/list/flats-for-sale/oman"
+      },
+      {
+       "name": "Muscat Hills",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "ITC, Bawshar",
+       "source": "https://www.bayut.om/en/muscat/properties-for-sale/"
+      },
+      {
+       "name": "Muscat Bay",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "ITC (Eagle Hills / OMRAN), Barr Al Jissah area",
+       "source": "https://www.bayut.om/en/muscat/properties-for-sale/"
+      },
+      {
+       "name": "Saraya Bandar Jissah",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "ITC; not seen as a separate portal location",
+       "source": "https://www.omanobserver.om/ampArticle/84712"
+      },
+      {
+       "name": "Jebel Sifah",
+       "kind": "community",
+       "foreign": "freehold",
+       "aliases": [
+        "Jebel Sifa",
+        "Al Sifah"
+       ],
+       "note": "ITC, ~45 km from Muscat",
+       "source": "https://search.savills.com/fr/en/list/property-for-sale/oman/jebel-sifa"
+      },
+      {
+       "name": "Yiti",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Portal area containing the ITCs below; plots outside them not ITC",
+       "source": "https://www.bayut.om/en/muscat/properties-for-sale/"
+      },
+      {
+       "name": "The Sustainable City - Yiti",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "ITC in Yiti",
+       "source": "https://timesofoman.com/article/175781-itc-developments-across-oman-at-an-all-time-high-says-expert"
+      },
+      {
+       "name": "AIDA",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "ITC in Yiti (OMRAN)",
+       "source": "https://timesofoman.com/article/175781-itc-developments-across-oman-at-an-all-time-high-says-expert"
+      },
+      {
+       "name": "Sultan Haitham City",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Future city named by MOHUP as open to non-Omanis; Seeb",
+       "source": "https://www.bayut.om/en/muscat/properties-for-sale/"
+      },
+      {
+       "name": "Al Thuraya City",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Future city named by MOHUP; Bawshar; not yet seen as portal location",
+       "source": "https://gulfnews.com/world/gulf/oman/oman-clarifies-foreign-property-ownership-remains-restricted-to-designated-areas-1.500589740"
+      },
+      {
+       "name": "Bawshar",
+       "kind": "district",
+       "foreign": "usufruct",
+       "aliases": [
+        "Bausher",
+        "Bosher"
+       ],
+       "note": "Wilayat covered by MOHUP Decision 357/2020: usufruct of flats only, in approved multi-storey buildings, max 40% of units; villas/land restricted",
+       "source": "https://search.savills.com/om/en/list/flats-for-sale/oman"
+      },
+      {
+       "name": "Al Khuwair",
+       "kind": "district",
+       "foreign": "usufruct",
+       "note": "Wilayat covered by MOHUP Decision 357/2020: usufruct of flats only, in approved multi-storey buildings, max 40% of units; villas/land restricted",
+       "source": "https://search.savills.com/om/en/list/flats-for-sale/oman"
+      },
+      {
+       "name": "Al Ghubrah",
+       "kind": "district",
+       "foreign": "usufruct",
+       "aliases": [
+        "Ghubrah"
+       ],
+       "note": "Wilayat covered by MOHUP Decision 357/2020: usufruct of flats only, in approved multi-storey buildings, max 40% of units; villas/land restricted",
+       "source": "https://search.savills.com/om/en/list/flats-for-sale/oman"
+      },
+      {
+       "name": "Azaiba",
+       "kind": "district",
+       "foreign": "usufruct",
+       "aliases": [
+        "Al Azaiba"
+       ],
+       "note": "Wilayat covered by MOHUP Decision 357/2020: usufruct of flats only, in approved multi-storey buildings, max 40% of units; villas/land restricted",
+       "source": "https://search.savills.com/om/en/list/flats-for-sale/oman"
+      },
+      {
+       "name": "Ghala",
+       "kind": "district",
+       "foreign": "usufruct",
+       "note": "Wilayat covered by MOHUP Decision 357/2020: usufruct of flats only, in approved multi-storey buildings, max 40% of units; villas/land restricted",
+       "source": "https://search.savills.com/om/en/list/flats-for-sale/oman"
+      },
+      {
+       "name": "Al Ansab",
+       "kind": "district",
+       "foreign": "usufruct",
+       "note": "Wilayat covered by MOHUP Decision 357/2020: usufruct of flats only, in approved multi-storey buildings, max 40% of units; villas/land restricted",
+       "source": "https://search.savills.com/om/en/list/flats-for-sale/oman"
+      },
+      {
+       "name": "Madinat Sultan Qaboos",
+       "kind": "district",
+       "foreign": "usufruct",
+       "aliases": [
+        "Medinat Sultan Qaboos",
+        "Madinat As Sultan Qaboos",
+        "MSQ"
+       ],
+       "note": "Wilayat covered by MOHUP Decision 357/2020: usufruct of flats only, in approved multi-storey buildings, max 40% of units; villas/land restricted",
+       "source": "https://search.savills.com/om/en/list/flats-for-sale/oman"
+      },
+      {
+       "name": "Shatti Al Qurum",
+       "kind": "district",
+       "foreign": "usufruct",
+       "aliases": [
+        "Shati al Qurum"
+       ],
+       "note": "Wilayat covered by MOHUP Decision 357/2020: usufruct of flats only, in approved multi-storey buildings, max 40% of units; villas/land restricted",
+       "source": "https://search.savills.com/om/en/list/flats-for-sale/oman"
+      },
+      {
+       "name": "Qurum",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Wilayat (Bawshar vs Muttrah) not confirmed",
+       "source": "https://search.savills.com/om/en/list/flats-for-sale/oman"
+      },
+      {
+       "name": "Al Seeb",
+       "kind": "district",
+       "foreign": "usufruct",
+       "aliases": [
+        "Seeb"
+       ],
+       "note": "Wilayat covered by MOHUP Decision 357/2020: usufruct of flats only, in approved multi-storey buildings, max 40% of units; villas/land restricted",
+       "source": "https://www.bayut.om/en/muscat/properties-for-sale/"
+      },
+      {
+       "name": "Al Khoud",
+       "kind": "district",
+       "foreign": "usufruct",
+       "aliases": [
+        "Al Khoud/Seeb"
+       ],
+       "note": "Wilayat covered by MOHUP Decision 357/2020: usufruct of flats only, in approved multi-storey buildings, max 40% of units; villas/land restricted",
+       "source": "https://www.bayut.om/en/muscat/properties-for-sale/"
+      },
+      {
+       "name": "Al Hail",
+       "kind": "district",
+       "foreign": "usufruct",
+       "aliases": [
+        "Al Hail North",
+        "Al Hail South"
+       ],
+       "note": "Wilayat covered by MOHUP Decision 357/2020: usufruct of flats only, in approved multi-storey buildings, max 40% of units; villas/land restricted",
+       "source": "https://www.bayut.om/en/muscat/properties-for-sale/"
+      },
+      {
+       "name": "Al Mawaleh",
+       "kind": "district",
+       "foreign": "usufruct",
+       "aliases": [
+        "Mawaleh North",
+        "Mawaleh South",
+        "Al Mawelah"
+       ],
+       "note": "Wilayat covered by MOHUP Decision 357/2020: usufruct of flats only, in approved multi-storey buildings, max 40% of units; villas/land restricted",
+       "source": "https://www.bayut.om/en/muscat/properties-for-sale/"
+      },
+      {
+       "name": "Al Amerat",
+       "kind": "district",
+       "foreign": "usufruct",
+       "aliases": [
+        "Al Amarat"
+       ],
+       "note": "Wilayat covered by MOHUP Decision 357/2020: usufruct of flats only, in approved multi-storey buildings, max 40% of units; villas/land restricted",
+       "source": "https://www.bayut.om/en/muscat/properties-for-sale/"
+      },
+      {
+       "name": "Ruwi",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Muttrah wilayat",
+       "source": "https://search.savills.com/om/en/list/flats-for-sale/oman"
+      },
+      {
+       "name": "Wattayah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Muttrah wilayat",
+       "source": "https://search.savills.com/om/en/list/flats-for-sale/oman"
+      },
+      {
+       "name": "Darsait",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Muttrah wilayat",
+       "source": "https://search.savills.com/om/en/list/flats-for-sale/oman"
+      }
+     ]
+    },
+    {
+     "name": "Salalah",
+     "areas": [
+      {
+       "name": "Hawana Salalah",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Only ITC in Dhofar; Bayut listings say freehold",
+       "source": "https://bayut.om/en/property/details-129549508.html"
+      }
+     ]
+    },
+    {
+     "name": "Duqm",
+     "areas": [
+      {
+       "name": "Al Duqum",
+       "kind": "district",
+       "foreign": "freehold",
+       "aliases": [
+        "Duqm",
+        "SEZAD"
+       ],
+       "note": "SEZ law (RD 38/2025, Art. 42): freehold only for residential units sold by licensed SEZ developers; land stays usufruct",
+       "source": "https://www.bayut.om/en/al-wusta/properties-for-sale-in-al-duqum/"
+      }
+     ]
+    },
+    {
+     "name": "Barka",
+     "areas": [
+      {
+       "name": "Khazaen Economic City",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Economic zone; freehold project announced May 2026; not seen as portal location",
+       "source": "https://www.muscatdaily.com/2026/05/10/ro18mn-pact-for-freehold-project-in-khazaen-city/"
+      }
+     ]
+    }
+   ]
+  },
+  "qatar": {
+   "name": "Qatar",
+   "cities": [
+    {
+     "name": "Doha",
+     "areas": [
+      {
+       "name": "The Pearl Island",
+       "kind": "community",
+       "foreign": "freehold",
+       "aliases": [
+        "The Pearl",
+        "The Pearl-Qatar"
+       ],
+       "note": "Zone 66; PF sub-communities: Porto Arabia, Qanat Quartier, Viva Bahriyah, Abraj Quartiers, Giardino Villas, La Plage",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Gewan Island",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Part of The Pearl Island on PF",
+       "source": "https://www.propertyfinder.qa/en/buy/doha/apartments-for-sale.html"
+      },
+      {
+       "name": "West Bay",
+       "kind": "district",
+       "foreign": "freehold",
+       "aliases": [
+        "Legtaifiya"
+       ],
+       "note": "Legtaifiya, zone 66",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "West Bay Lagoon",
+       "kind": "district",
+       "foreign": "freehold",
+       "aliases": [
+        "Legtaifiya Lagoon"
+       ],
+       "note": "Legtaifiya, zone 66",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Al Dafna",
+       "kind": "district",
+       "foreign": "freehold",
+       "aliases": [
+        "Dafna"
+       ],
+       "note": "Zones 60 and 61",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Onaiza",
+       "kind": "district",
+       "foreign": "freehold",
+       "aliases": [
+        "Onaiza Street",
+        "Diplomatic Area"
+       ],
+       "note": "Zone 63; PF also groups Onaiza Street under 'Diplomatic Area'",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Msheireb Downtown Doha",
+       "kind": "community",
+       "foreign": "usufruct",
+       "aliases": [
+        "Msheireb",
+        "Musheireb"
+       ],
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Fereej Abdul Aziz",
+       "kind": "district",
+       "foreign": "usufruct",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Fereej Bin Mahmoud",
+       "kind": "district",
+       "foreign": "usufruct",
+       "aliases": [
+        "Bin Mahmoud"
+       ],
+       "note": "Usufruct list names zones 22 and 23",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Al Mansoura",
+       "kind": "district",
+       "foreign": "usufruct",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Fereej Bin Dirham",
+       "kind": "district",
+       "foreign": "usufruct",
+       "aliases": [
+        "Bin Dirham"
+       ],
+       "source": "https://www.qatarliving.com/en/properties/residential/sale/doha/properties-for-sale-al-mansoura-fereej-bin-dirham"
+      },
+      {
+       "name": "Najma",
+       "kind": "district",
+       "foreign": "usufruct",
+       "aliases": [
+        "Al Najma"
+       ],
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Umm Ghuwailina",
+       "kind": "district",
+       "foreign": "usufruct",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Al Sadd",
+       "kind": "district",
+       "foreign": "usufruct",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Al Nasr",
+       "kind": "district",
+       "foreign": "usufruct",
+       "aliases": [
+        "Fereej Al Nasr"
+       ],
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Al Ghanim",
+       "kind": "district",
+       "foreign": "usufruct",
+       "aliases": [
+        "Al Ghanim Al Ateeq"
+       ],
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Al Doha Al Jadeeda",
+       "kind": "district",
+       "foreign": "usufruct",
+       "aliases": [
+        "New Doha"
+       ],
+       "source": "https://www.qatarliving.com/en/properties/residential/sale/doha/properties-for-sale-al-doha-al-jadeeda"
+      },
+      {
+       "name": "Rawdat Al Khail",
+       "kind": "district",
+       "foreign": "usufruct",
+       "aliases": [
+        "Al Muntazah"
+       ],
+       "note": "Qatar Living treats Al Muntazah as commonly Rawdat Al Khail; PF lists Al Muntazah separately",
+       "source": "https://www.qatarliving.com/en/properties/residential/sale/doha/apartments-for-sale-rawdat-al-khail"
+      },
+      {
+       "name": "Al Waab",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside the 10 freehold + 16 usufruct areas; 2020 reports say units in residential complexes may still be owned anywhere - verify",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Al Thumama",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside the 10 freehold + 16 usufruct areas; 2020 reports say units in residential complexes may still be owned anywhere - verify",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Al Gharrafa",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside the 10 freehold + 16 usufruct areas; 2020 reports say units in residential complexes may still be owned anywhere - verify",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Izghawa",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside the 10 freehold + 16 usufruct areas; 2020 reports say units in residential complexes may still be owned anywhere - verify; some PF listings here claim freehold for all nationalities",
+       "source": "https://www.propertyfinder.qa/en/buy/doha/villas-for-sale.html"
+      },
+      {
+       "name": "Al Markhiya",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside the 10 freehold + 16 usufruct areas; 2020 reports say units in residential complexes may still be owned anywhere - verify",
+       "source": "https://www.propertyfinder.qa/en/buy/doha/villas-for-sale.html"
+      },
+      {
+       "name": "Madinat Khalifa",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside the 10 freehold + 16 usufruct areas; 2020 reports say units in residential complexes may still be owned anywhere - verify",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Al Duhail",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside the 10 freehold + 16 usufruct areas; 2020 reports say units in residential complexes may still be owned anywhere - verify",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Ain Khaled",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside the 10 freehold + 16 usufruct areas; 2020 reports say units in residential complexes may still be owned anywhere - verify",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Abu Hamour",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside the 10 freehold + 16 usufruct areas; 2020 reports say units in residential complexes may still be owned anywhere - verify",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Al Aziziyah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside the 10 freehold + 16 usufruct areas; 2020 reports say units in residential complexes may still be owned anywhere - verify",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Al Messila",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside the 10 freehold + 16 usufruct areas; 2020 reports say units in residential complexes may still be owned anywhere - verify",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      },
+      {
+       "name": "Muaither",
+       "kind": "district",
+       "foreign": "restricted",
+       "aliases": [
+        "Muaither Area"
+       ],
+       "note": "Outside the 10 freehold + 16 usufruct areas; 2020 reports say units in residential complexes may still be owned anywhere - verify; Al Rayyan municipality",
+       "source": "https://www.propertyfinder.qa/en/area-insights/doha"
+      }
+     ]
+    },
+    {
+     "name": "Lusail",
+     "areas": [
+      {
+       "name": "Marina District",
+       "kind": "district",
+       "foreign": "freehold",
+       "note": "Lusail, zone 69",
+       "source": "https://www.propertyfinder.qa/en/buy/lusail/properties-for-sale.html"
+      },
+      {
+       "name": "Fox Hills",
+       "kind": "district",
+       "foreign": "freehold",
+       "note": "Lusail, zone 69",
+       "source": "https://www.propertyfinder.qa/en/buy/lusail/properties-for-sale.html"
+      },
+      {
+       "name": "Waterfront Residential",
+       "kind": "district",
+       "foreign": "freehold",
+       "note": "Lusail, zone 69",
+       "source": "https://www.propertyfinder.qa/en/buy/lusail/properties-for-sale.html"
+      },
+      {
+       "name": "The Waterfront",
+       "kind": "district",
+       "foreign": "freehold",
+       "note": "Lusail, zone 69",
+       "source": "https://www.propertyfinder.qa/en/buy/lusail/properties-for-sale.html"
+      },
+      {
+       "name": "Qetaifan Islands",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Lusail, zone 69",
+       "source": "https://www.propertyfinder.qa/en/buy/lusail/properties-for-sale.html"
+      },
+      {
+       "name": "Seef Lusail",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Lusail, zone 69",
+       "source": "https://www.propertyfinder.qa/en/buy/lusail/properties-for-sale.html"
+      },
+      {
+       "name": "Al Erkyah City",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Lusail, zone 69",
+       "source": "https://www.propertyfinder.qa/en/buy/lusail/properties-for-sale.html"
+      },
+      {
+       "name": "Qatar Entertainment City",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Lusail, zone 69",
+       "source": "https://www.propertyfinder.qa/en/buy/lusail/properties-for-sale.html"
+      },
+      {
+       "name": "Al Kharaej",
+       "kind": "district",
+       "foreign": "freehold",
+       "aliases": [
+        "Al Kharaij",
+        "Al Kharayej"
+       ],
+       "note": "Named freehold area, zone 69; PF splits into Al Kharaej 1/2/30",
+       "source": "https://www.propertyfinder.qa/en/buy/lusail/properties-for-sale.html"
+      },
+      {
+       "name": "Jabal Thuaileb",
+       "kind": "district",
+       "foreign": "freehold",
+       "aliases": [
+        "Jabel Thuaileb"
+       ],
+       "note": "Named freehold area, zone 69; not seen as PF location",
+       "source": "https://thepeninsulaqatar.com/article/07/06/2026/qatar-updates-list-of-10-areas-open-to-non-qatari-property-ownership"
+      }
+     ]
+    },
+    {
+     "name": "Al Wakra",
+     "areas": [
+      {
+       "name": "Al Wukair",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside the 10 freehold + 16 usufruct areas; 2020 reports say units in residential complexes may still be owned anywhere - verify",
+       "source": "https://www.propertyfinder.qa/en/buy/al-wakra/properties-for-sale.html"
+      }
+     ]
+    },
+    {
+     "name": "Al Khor",
+     "areas": [
+      {
+       "name": "Al Khor Resort",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Zone 74; PF shows 'Al Khor Community' - not confirmed to be the same place",
+       "source": "https://thepeninsulaqatar.com/article/07/06/2026/qatar-updates-list-of-10-areas-open-to-non-qatari-property-ownership"
+      },
+      {
+       "name": "Simaisma",
+       "kind": "community",
+       "foreign": "freehold",
+       "aliases": [
+        "Sumaysimah",
+        "Simaisma Resort and Beach Project"
+       ],
+       "note": "Added to freehold list by Cabinet Resolution 21/2026 (zone 70); PF spells Sumaysimah",
+       "source": "https://www.propertyfinder.qa/en/buy/al-khor/properties-for-sale.html"
+      },
+      {
+       "name": "Al Thakhira",
+       "kind": "district",
+       "foreign": "restricted",
+       "aliases": [
+        "Al Dhakhira"
+       ],
+       "note": "Outside the 10 freehold + 16 usufruct areas; 2020 reports say units in residential complexes may still be owned anywhere - verify",
+       "source": "https://www.propertyfinder.qa/en/buy/al-khor/properties-for-sale.html"
+      }
+     ]
+    }
+   ]
+  },
+  "saudi-arabia": {
+   "name": "Saudi Arabia",
+   "cities": [
+    {
+     "name": "Riyadh",
+     "areas": [
+      {
+       "name": "Sedra",
+       "kind": "community",
+       "foreign": "freehold",
+       "aliases": [
+        "Sidra",
+        "SEDRA"
+       ],
+       "note": "ROSHN; designated zone; Bayut spells Sidra",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "King Abdullah Financial District",
+       "kind": "community",
+       "foreign": "freehold",
+       "aliases": [
+        "KAFD"
+       ],
+       "note": "Designated zone",
+       "source": "https://www.arabnews.com/node/2648393/business-economy"
+      },
+      {
+       "name": "New Murabba",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Designated zone; not the old Al Murabba district",
+       "source": "https://www.arabnews.com/node/2648393/business-economy"
+      },
+      {
+       "name": "King Salman Park",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Designated zone",
+       "source": "https://www.arabnews.com/node/2648393/business-economy"
+      },
+      {
+       "name": "Sports Boulevard",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Designated zone (with Arts District)",
+       "source": "https://www.arabnews.com/node/2648393/business-economy"
+      },
+      {
+       "name": "Diriyah Gate",
+       "kind": "community",
+       "foreign": "freehold",
+       "aliases": [
+        "Diriyah"
+       ],
+       "note": "Designated zone; in Al Diriyah governorate, which Bayut lists as a separate city",
+       "source": "https://www.arabnews.com/node/2648393/business-economy"
+      },
+      {
+       "name": "Qiddiya",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Designated zone; ~40 km from Riyadh; no resale listings seen",
+       "source": "https://www.arabnews.com/node/2648393/business-economy"
+      },
+      {
+       "name": "Al Narjis",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Al Arid",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Al Malqa",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Al Yasmin",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Hittin",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Al Olaya",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Al Sahafah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Al Qirawan",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Al Aqiq",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Al Nakhil",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Al Sulimaniyah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Al Rabi",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Al Wadi",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Al Mohammadiyah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Al Rimal",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Al Janadriyah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Al Munsiyah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Qurtubah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Al Yarmuk",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Ishbiliyah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Al Mahdiyah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Tuwaiq",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Dhahrat Laban",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      },
+      {
+       "name": "Al Malaz",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/riyadh/"
+      }
+     ]
+    },
+    {
+     "name": "Jeddah",
+     "areas": [
+      {
+       "name": "Jeddah Central",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Designated zone (city-centre project); not the same as Bayut's 'Central Jeddah' region",
+       "source": "https://www.arabnews.com/node/2648393/business-economy"
+      },
+      {
+       "name": "Al Yaqout",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Nuzhah",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Safa",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Salamah",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Naim",
+       "kind": "district",
+       "foreign": "unknown",
+       "aliases": [
+        "An Naim"
+       ],
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Rayaan",
+       "kind": "district",
+       "foreign": "unknown",
+       "aliases": [
+        "Ar Rayaan"
+       ],
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Rawdah",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Fayhaa",
+       "kind": "district",
+       "foreign": "unknown",
+       "aliases": [
+        "Al Faiha"
+       ],
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Obhur Al Janoubiyah",
+       "kind": "district",
+       "foreign": "unknown",
+       "aliases": [
+        "Abhur Al Janubiyah"
+       ],
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Obhur Al Shamaliyah",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Rabwa",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Marwah",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Sawari",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Nahdah",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Bawadi",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Zahraa",
+       "kind": "district",
+       "foreign": "unknown",
+       "aliases": [
+        "Az Zahra"
+       ],
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Mishrifah",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Shati",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Muhammadiyah",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Faisaliyah",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Rowais",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Hamraa",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Basateen",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Andalus",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Al Khalidiyah",
+       "kind": "district",
+       "foreign": "unknown",
+       "note": "Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      },
+      {
+       "name": "Durrat Al Arus",
+       "kind": "community",
+       "foreign": "unknown",
+       "aliases": [
+        "Durrat Al Aroos"
+       ],
+       "note": "Resort community north of Jeddah; Jeddah has 55 numbered development areas + Jeddah Central; numbered areas not mapped to districts - check REGA map",
+       "source": "https://www.bayut.sa/en/for-sale/properties/jeddah/"
+      }
+     ]
+    },
+    {
+     "name": "Makkah",
+     "areas": [
+      {
+       "name": "Jabal Omar",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Designated zone; individuals must be Muslim",
+       "source": "https://www.arabnews.com/node/2648393/business-economy"
+      },
+      {
+       "name": "King Salman Gate",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Designated zone; individuals must be Muslim",
+       "source": "https://www.arabnews.com/node/2648393/business-economy"
+      },
+      {
+       "name": "Thakher Makkah",
+       "kind": "community",
+       "foreign": "freehold",
+       "aliases": [
+        "Dhakhir Makkah"
+       ],
+       "note": "Designated zone; individuals must be Muslim",
+       "source": "https://www.arabnews.com/node/2648393/business-economy"
+      },
+      {
+       "name": "Masar",
+       "kind": "community",
+       "foreign": "freehold",
+       "aliases": [
+        "Masar Makkah",
+        "Masar Destination"
+       ],
+       "note": "Designated zone; individuals must be Muslim",
+       "source": "https://www.arabnews.com/node/2648393/business-economy"
+      },
+      {
+       "name": "Batha Quraysh",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/makkah/"
+      },
+      {
+       "name": "Ash Shamiya Al Jadid",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/makkah/"
+      },
+      {
+       "name": "King Fahd",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/makkah/"
+      },
+      {
+       "name": "Al Awali",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/makkah/"
+      },
+      {
+       "name": "Al Aziziyah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/makkah/"
+      },
+      {
+       "name": "Al Shawqiyyah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/makkah/"
+      },
+      {
+       "name": "Al Hindawiyyah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/makkah/"
+      },
+      {
+       "name": "Al Umrah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/makkah/"
+      },
+      {
+       "name": "Wadi Jalil",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/makkah/"
+      },
+      {
+       "name": "Al Rusayfah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/makkah/"
+      }
+     ]
+    },
+    {
+     "name": "Madinah",
+     "areas": [
+      {
+       "name": "Rua Al Madinah",
+       "kind": "community",
+       "foreign": "freehold",
+       "aliases": [
+        "Ruaa Al Madinah"
+       ],
+       "note": "Designated zone; individuals must be Muslim",
+       "source": "https://www.arabnews.com/node/2648393/business-economy"
+      },
+      {
+       "name": "Knowledge Economic City",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Designated zone; individuals must be Muslim; includes Darat Al Hijrah",
+       "source": "https://www.arabnews.com/node/2648393/business-economy"
+      },
+      {
+       "name": "Diyar Al Maqar",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Designated zone; individuals must be Muslim",
+       "source": "https://www.arabnews.com/node/2648393/business-economy"
+      },
+      {
+       "name": "Downtown Madinah",
+       "kind": "community",
+       "foreign": "freehold",
+       "note": "Designated zone; individuals must be Muslim",
+       "source": "https://www.arabnews.com/node/2648393/business-economy"
+      },
+      {
+       "name": "Al Ranuna",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/madina/"
+      },
+      {
+       "name": "Al Difa",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/madina/"
+      },
+      {
+       "name": "Shuran",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/madina/"
+      },
+      {
+       "name": "Nubala",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/madina/"
+      },
+      {
+       "name": "Al Aqoul",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/madina/"
+      },
+      {
+       "name": "Mudhainib",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/madina/"
+      },
+      {
+       "name": "Ayn Al Khif",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/madina/"
+      },
+      {
+       "name": "Al Sakb",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/madina/"
+      },
+      {
+       "name": "King Fahd",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/madina/"
+      },
+      {
+       "name": "Al Aziziyah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones; no non-Saudi ownership (resident one-home route excludes Makkah/Madinah)",
+       "source": "https://www.bayut.sa/en/for-sale/properties/madina/"
+      }
+     ]
+    },
+    {
+     "name": "Dammam",
+     "areas": [
+      {
+       "name": "Al Shulah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/"
+      },
+      {
+       "name": "King Fahd Suburb",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/"
+      },
+      {
+       "name": "Al Saif",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/"
+      },
+      {
+       "name": "Al Manar",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/"
+      },
+      {
+       "name": "Ash Shrouk",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/"
+      },
+      {
+       "name": "Al Zuhur",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/"
+      },
+      {
+       "name": "Al Nur",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/"
+      },
+      {
+       "name": "Al Urobah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/"
+      },
+      {
+       "name": "Al Fursan",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/"
+      },
+      {
+       "name": "Al Faisaliyah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/"
+      },
+      {
+       "name": "Al Shati Al Sharqi",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/"
+      },
+      {
+       "name": "Al Shati Al Gharbi",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/"
+      },
+      {
+       "name": "Al Muntazah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/"
+      },
+      {
+       "name": "Al Firdaws",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/"
+      },
+      {
+       "name": "Uhud",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/"
+      }
+     ]
+    },
+    {
+     "name": "Al Khobar",
+     "areas": [
+      {
+       "name": "Al Sawari",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/al-khobar/"
+      },
+      {
+       "name": "Al Hamra",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/al-khobar/"
+      },
+      {
+       "name": "Al Lulu",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/al-khobar/"
+      },
+      {
+       "name": "Al Amwaj",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/al-khobar/"
+      },
+      {
+       "name": "Al Sheraa",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/al-khobar/"
+      },
+      {
+       "name": "Al Aqiq",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/al-khobar/"
+      },
+      {
+       "name": "Al Bahar",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/al-khobar/"
+      },
+      {
+       "name": "Ash Shifa",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/al-khobar/"
+      },
+      {
+       "name": "Al Jawhara",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/al-khobar/"
+      },
+      {
+       "name": "Al Khour",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/al-khobar/"
+      },
+      {
+       "name": "Al Buhairah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/al-khobar/"
+      },
+      {
+       "name": "Al Ulaya",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/al-khobar/"
+      },
+      {
+       "name": "Al Rakah Al Janubiyah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/al-khobar/"
+      },
+      {
+       "name": "Al Khuzama",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/al-khobar/"
+      },
+      {
+       "name": "Al Yarmouk",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/al-khobar/"
+      },
+      {
+       "name": "Al Andalus",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/al-khobar/"
+      },
+      {
+       "name": "Corniche",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/al-khobar/"
+      },
+      {
+       "name": "Thuqbah",
+       "kind": "district",
+       "foreign": "restricted",
+       "note": "Outside designated zones: a lawfully resident non-Saudi may own one home for own residence; otherwise not open",
+       "source": "https://www.bayut.sa/en/for-sale/properties/eastern-region/al-khobar/"
+      }
+     ]
+    },
+    {
+     "name": "King Abdullah Economic City",
+     "areas": [
+      {
+       "name": "Al Murooj",
+       "kind": "district",
+       "foreign": "freehold",
+       "note": "KAEC is a special economic zone named among designated areas; Bayut/Aqar listings mostly land",
+       "source": "https://www.bayut.sa/en/property/details-88010306.html"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "rules": {
+  "oman": {
+   "summary": "Non-Omanis may own only in designated locations: Integrated Tourism Complexes (freehold, RD 12/2006 as amended; Musandam ITCs usufruct up to 99 years), future cities named by MOHUP (Sultan Haitham City, Al Thuraya City, Al Jabal Al Aali) and the Surouh neighbourhood. SEZ/Free Zone law (RD 38/2025, Art. 42, in force 14 Apr 2025) lets SEZ developers sell residential units freehold. MOHUP Decision 357/2020: usufruct of flats in approved multi-storey buildings in Bawshar, Seeb and Al Amerat (max 40% of units, 2+ years residency, one unit). MOHUP confirmed in June 2026 that residency-law changes did not open ownership nationwide.",
+   "source": "https://gulfnews.com/world/gulf/oman/oman-clarifies-foreign-property-ownership-remains-restricted-to-designated-areas-1.500589740",
+   "extra_sources": [
+    "https://gulfnews.com/world/gulf/oman/oman-expats-allowed-to-buy-units-in-multi-storey-buildings-1.74650562",
+    "https://zawya.com/en/economy/gcc/oman-freehold-ownership-to-drive-sez-investment-dnl4la8h"
+   ]
+  },
+  "qatar": {
+   "summary": "Cabinet Resolution 28/2020 as amended by Resolution 21/2026 (Official Gazette No. 9/2026): freehold for non-Qataris in 10 areas - West Bay (Legtaifiya, z66), The Pearl Island (z66), Al Khor Resort (z74), Dafna (z60, z61), Onaiza (z63), Lusail (z69), Al Kharayej (z69), Jabal Thuaileb (z69), Simaisma Resort and Beach Project (z70, new in 2026). Usufruct (99 years, renewable, inheritable) in 16 areas incl. Msheireb, Fereej Abdul Aziz, Al Doha Al Jadeeda, Al Ghanim Al Ateeq, Al Rufaa, Old Al Hitmi, Al Salata, Bin Mahmoud 22/23, Rawdat Al Khail, Al Mansoura, Bin Dirham, Najma, Umm Ghuwailina, Al Khulaifat, Al Sadd, Al Mirqab Al Jadeed, Al Nasr, Doha International Airport area. Residency at QAR 730k+; permanent-residency-style benefits at QAR 3.65m+.",
+   "source": "https://thepeninsulaqatar.com/article/07/06/2026/qatar-updates-list-of-10-areas-open-to-non-qatari-property-ownership",
+   "extra_sources": [
+    "https://gulf-times.com/story/674657/qatar-allows-foreigners-to-own-property-in-more-areas"
+   ]
+  },
+  "saudi-arabia": {
+   "summary": "Law of Real Estate Ownership by Non-Saudis (RD M/14, effective 21 Jan 2026); implementing regulations and Geographic Zones Document approved by Cabinet 23 Jun 2026. Ownership allowed inside designated zones: Riyadh 9 (Qiddiya, New Murabba, Sports Boulevard/Arts District, Diriyah Gate, King Salman Park, Sedra, KAFD, King Salman Intl Airport, TOD site), Jeddah (Jeddah Central + development areas 1-55), Makkah 12 and Madinah 10 zones for Muslim individuals only, AlUla 1-17, NEOM, Red Sea, Amaala, SEZs (Jazan, Ras Al-Khair, KAEC). Ownership share and usufruct terms set per zone. Outside zones a lawfully resident non-Saudi may buy one home for own residence (not in Makkah/Madinah). 2% REGA fee on non-Saudi disposals in Riyadh, Jeddah, Makkah, Madinah on top of 5% RETT.",
+   "source": "https://www.arabnews.com/node/2648393/business-economy",
+   "extra_sources": [
+    "https://www.dariba.co/foreign-property-ownership-zones-saudi-arabia/",
+    "https://www.gtlaw.com/de/insights/2026/7/the-kingdom-of-saudi-arabia-publishes-implementing-regulations-to-the-foreign-ownership-of-real-estate-law"
+   ]
+  }
+ },
+ "notes": [
+  "Area 'source' is a portal page (Bayut KSA, Property Finder Qatar, Qatar Living, Bayut Oman, Savills Oman) where the name appears, or the official zone list when the place is a designated zone not yet shown as a portal location.",
+  "Spelling follows Bayut KSA for Saudi districts; Property Finder Saudi uses article-assimilated forms (An Naim, Az Zahra, Ar Rayaan) - kept in 'aliases'.",
+  "Same district names repeat across Saudi cities (King Fahd, Al Aziziyah, Al Faisaliyah, Al Andalus, Al Aqiq, Al Hamra, Al Yarmuk). Slugs must include the city.",
+  "Saudi: New Murabba (zone) is not the old Al Murabba district; Jeddah Central (zone project) is not Bayut's 'Central Jeddah' region; Diriyah Gate (zone) is not all of Al Diriyah governorate - Bayut has an Al Malqa under both Riyadh and Al Diriyah.",
+  "Saudi: Riyadh's other zones (King Salman International Airport, Transit-Oriented Development site, Arts District) omitted as non-residential or not a place name. AlUla (zones 1-17), NEOM, Red Sea, Amaala, Jazan SEZ, Ras Al-Khair omitted: no resale listings seen. Makkah/Madinah zone list here is partial (4 of 12, 4 of 10) - other names in sources were inconsistent (Abraj Makkah, Al-Manar, Burj Ajyad, Tilal Village, Dahiyat Sumou, Al-Ghurra, Al-Mahwa, Mishraf, numbered zones).",
+  "Saudi: Jeddah districts flagged 'unknown' because the 55 development areas are numbered, not named; check the REGA/Saudi Properties zone map (saudiproperties / rega.gov.sa) before marking any freehold.",
+  "Saudi 'restricted' districts still allow one owner-occupied home for a lawfully resident non-Saudi (not in Makkah/Madinah) - a frontend label 'restricted' may need this nuance.",
+  "Qatar: sources say 16 usufruct areas but list 19 names; Old Al Hitmi, Al Salata, Al Rufaa, Al Khulaifat, Al Mirqab Al Jadeed and Doha International Airport area left out of the tree - no sale listings found on portals.",
+  "Qatar: Peninsula (Oct 2020) reported units in residential complexes and shops in malls may be owned by non-Qataris in all areas; not confirmed against the 2026 resolution - 'restricted' districts may have exceptions.",
+  "Qatar: Property Finder files Simaisma under Al Khor; the official zone 70 is in Al Daayen municipality. Al Gharrafa, Muaither, Izghawa are Al Rayyan municipality but PF files them under Doha.",
+  "Oman: no single official ITC list (19 licences per Ministry of Heritage and Tourism). Naseem A'Sabah (Mawaleh North), Jood, Yamal, Surouh and Al Jabal Al Aali (Jebel Akhdar, Al Dakhiliyah) are named as open to foreigners but not placed in the tree - no portal location found or location unclear.",
+  "Oman: 'usufruct' on Bawshar/Seeb/Al Amerat districts applies only to flats in approved multi-storey buildings; villas and land there are not open to non-Omanis.",
+  "Oman: Bayut Oman and OpenSooq block automated reads (403); Muscat names were confirmed via Savills Oman filters and Bayut Oman search snippets only.",
+  "Oman: IMI Daily reported a Real Estate Registry Law extending ownership nationwide pending regulations; Gulf News (June 2026) quoting MOHUP contradicts it. Treated as not in force."
+ ]
+}

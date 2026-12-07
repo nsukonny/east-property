@@ -1317,8 +1317,6 @@ function core_query_locations( string $listing_type = '', string $language = '',
  * @return void
  */
 function ajax_get_filter_locations(): void {
-	check_ajax_referer( 'get_filtered_properties' );
-
 	$country      = core_sanitize_country( (string) ( $_REQUEST['country'] ?? '' ) );
 	$listing_type = isset( $_REQUEST['listing_type'] )
 		? sanitize_text_field( wp_unslash( (string) $_REQUEST['listing_type'] ) )

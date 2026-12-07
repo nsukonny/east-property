@@ -267,6 +267,80 @@ function core_location_is_country( int $term_id ): bool {
 }
 
 /**
+ * Countries a broker can file a project under.
+ *
+ * @return array<int,string> Term id to name, by name.
+ */
+function core_country_choices(): array {
+	$ids = core_country_term_ids();
+
+	if ( empty( $ids ) ) {
+		return array();
+	}
+
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'location',
+			'include'    => $ids,
+			'hide_empty' => false,
+			'orderby'    => 'name',
+		)
+	);
+
+	if ( is_wp_error( $terms ) ) {
+		return array();
+	}
+
+	$choices = array();
+
+	foreach ( $terms as $term ) {
+		$choices[ (int) $term->term_id ] = wp_specialchars_decode( $term->name );
+	}
+
+	return $choices;
+}
+
+/**
+ * Locations of one country a broker can pick, an area labelled with its city.
+ *
+ * @param int $country_id Country term id.
+ *
+ * @return array<int,string> Term id to label, by name.
+ */
+function core_country_location_choices( int $country_id ): array {
+	if ( $country_id <= 0 || ! core_location_is_country( $country_id ) ) {
+		return array();
+	}
+
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'location',
+			'child_of'   => $country_id,
+			'hide_empty' => false,
+			'orderby'    => 'name',
+		)
+	);
+
+	if ( is_wp_error( $terms ) ) {
+		return array();
+	}
+
+	$names   = wp_list_pluck( $terms, 'name', 'term_id' );
+	$choices = array();
+
+	foreach ( $terms as $term ) {
+		$parent = (int) $term->parent;
+		$label  = $parent !== $country_id && isset( $names[ $parent ] )
+			? sprintf( '%1$s, %2$s', $term->name, $names[ $parent ] )
+			: $term->name;
+
+		$choices[ (int) $term->term_id ] = wp_specialchars_decode( $label );
+	}
+
+	return $choices;
+}
+
+/**
  * Country a location belongs to, itself included.
  *
  * Walks up until a term is explicitly a country, rather than taking the top of
@@ -594,6 +668,7 @@ function core_country_map_view( string $country ): array {
 		'uae'          => array( 25.2048, 55.2708, 11 ),
 		'saudi-arabia' => array( 24.7136, 46.6753, 10 ),
 		'oman'         => array( 23.5880, 58.3829, 11 ),
+		'qatar'        => array( 25.2854, 51.5310, 11 ),
 	);
 
 	$view = $defaults[ $country ] ?? $defaults['uae'];

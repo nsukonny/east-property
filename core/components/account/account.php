@@ -83,11 +83,20 @@ if ( isset( $_GET['action'] ) && in_array( $_GET['action'], array( 'add_property
 		)
 	);
 
+	$property         = isset( $_GET['id'] ) ? new Property( $_GET['id'] ) : null;
+	$property_place   = $property ? $property->get_location() : null;
+	$default_country  = get_term_by( 'slug', core_default_country(), 'location' );
+	$property_country = $property_place instanceof WP_Term
+		? core_location_country( (int) $property_place->term_id )
+		: ( $default_country instanceof WP_Term ? (int) $default_country->term_id : 0 );
+
 	get_component_template(
 		'account/edit-property',
 		array(
-			'property'               => isset( $_GET['id'] ) ? new Property( $_GET['id'] ) : null,
-			'locations'              => get_terms( 'location', array( 'hide_empty' => false, 'exclude' => core_country_term_ids() ) ),
+			'property'               => $property,
+			'countries'              => core_country_choices(),
+			'country_id'             => $property_country,
+			'locations'              => core_country_location_choices( $property_country ),
 			'developers'             => $developers ?: array(),
 			'property_type_options'  => $property_type_options,
 			'ownership_type_options' => $ownership_type_options,
