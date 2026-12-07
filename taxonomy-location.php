@@ -20,7 +20,9 @@ if ( ! $location instanceof WP_Term ) {
 	return;
 }
 
-// The listing reads the district from the request, the same way /projects/?location= does.
+// The listing reads the scope from the request, the same way /projects/?location= does.
+// One filter serves every kind: it matches the term and everything under it, so a
+// country finds the projects of its cities and a city those of its areas.
 $_REQUEST['location'] = $location->slug;
 $_GET['location']     = $location->slug;
 
