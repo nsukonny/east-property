@@ -1009,9 +1009,11 @@ function core_validate_property_translation(
 		}
 	}
 
+	$country_id  = absint( $property_data['country_id'] ?? 0 );
 	$location_id = absint( $property_data['location_id'] ?? 0 );
-	$location    = $location_id > 0 ? get_term( $location_id, 'location' ) : null;
-	if ( $location_id > 0 && ( ! $location instanceof WP_Term || core_location_is_country( $location_id ) ) ) {
+	if ( $country_id < 1 || ! core_location_is_country( $country_id ) ) {
+		$errors[] = __( 'Please select a valid country.', 'east-property' );
+	} elseif ( $location_id > 0 && ( $location_id === $country_id || core_location_country( $location_id ) !== $country_id ) ) {
 		$errors[] = $shared['location_id'];
 	}
 

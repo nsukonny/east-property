@@ -46,18 +46,35 @@ const initCountryLocations = () => {
 		});
 	};
 
+	const setBusy = busy => locationDropdowns.forEach(dropdown => {
+		const button = dropdown.querySelector('.dropdown-button');
+		if (button) button.disabled = busy;
+
+		if (!busy) {
+			dropdown.removeAttribute('aria-busy');
+			return;
+		}
+
+		dropdown.setAttribute('aria-busy', 'true');
+		dropdown.classList.remove('opened');
+
+		const content = dropdown.querySelector('.dropdown-content');
+		if (content) content.style.height = '0';
+	});
+
 	const reload = async countryId => {
 		request?.abort();
 
 		const own = new AbortController();
 		request = own;
 
+		fill([]);
+		setBusy(true);
+
 		const body = new FormData();
 		body.append('action', 'core_account_locations');
 		body.append('_ajax_nonce', ajax_object._ajax_nonce);
 		body.append('country_id', countryId);
-
-		locationDropdowns.forEach(dropdown => dropdown.setAttribute('aria-busy', 'true'));
 
 		try {
 			const response = await fetch(ajax_object.ajax_url, {method: 'POST', body, signal: own.signal});
@@ -71,7 +88,7 @@ const initCountryLocations = () => {
 		} finally {
 			if (request === own) {
 				request = null;
-				locationDropdowns.forEach(dropdown => dropdown.removeAttribute('aria-busy'));
+				setBusy(false);
 			}
 		}
 	};

@@ -91,6 +91,11 @@ fieldset {
 .submit-unit .dropdown-button,
 .dropdown-button {
 	align-items: center;
+
+	&:disabled {
+		cursor: progress;
+		opacity: .6;
+	}
 }
 
 .input-group,
