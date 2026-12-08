@@ -76,12 +76,13 @@ function core_unit_filter_ranges( string $post_type, string $language, string $l
 
 	$sql = "
 		SELECT
-			MIN(NULLIF(pm_price.meta_value + 0, 0)) AS price_min,
-			MAX(NULLIF(pm_price.meta_value + 0, 0)) AS price_max,
+			MIN(NULLIF(COALESCE(pm_price_base.meta_value, pm_price.meta_value) + 0, 0)) AS price_min,
+			MAX(NULLIF(COALESCE(pm_price_base.meta_value, pm_price.meta_value) + 0, 0)) AS price_max,
 			MIN(NULLIF(pm_area.meta_value + 0, 0))  AS area_min,
 			MAX(NULLIF(pm_area.meta_value + 0, 0))  AS area_max
 		{$source['sql']}
 			LEFT JOIN {$wpdb->postmeta} pm_price ON pm_price.post_id = u.ID AND pm_price.meta_key = 'price'
+			LEFT JOIN {$wpdb->postmeta} pm_price_base ON pm_price_base.post_id = u.ID AND pm_price_base.meta_key = 'price_base'
 			LEFT JOIN {$wpdb->postmeta} pm_area ON pm_area.post_id = u.ID AND pm_area.meta_key = 'area_size'
 		WHERE u.post_type = %s AND u.post_status = 'publish'
 	";
@@ -238,6 +239,7 @@ function get_search_tabs_data( string $post_type = 'property', string $listing_t
 			'post_type'    => $post_type,
 			'listing_type' => $listing_type,
 			'language'     => $language,
+			'country'      => core_requested_country(),
 		)
 	);
 
@@ -253,7 +255,41 @@ function get_search_tabs_data( string $post_type = 'property', string $listing_t
 		wp_cache_set( $cache_key, $search_tabs_data, 'search_tabs_data', DAY_IN_SECONDS );
 	}
 
-	$memo[ $cache_key ] = $search_tabs_data;
+	$memo[ $cache_key ] = core_search_tabs_in_display_currency( $search_tabs_data );
+
+	return $memo[ $cache_key ];
+}
+
+/**
+ * Put the price filter of cached tab data into the visitor's currency
+ *
+ * @param array $search_tabs_data Tab data with bounds in the base currency.
+ *
+ * @return array
+ */
+function core_search_tabs_in_display_currency( array $search_tabs_data ): array {
+	if ( ! isset( $search_tabs_data['filters']['price'] ) ) {
+		return $search_tabs_data;
+	}
+
+	$price = &$search_tabs_data['filters']['price'];
+
+	/* translators: %s: currency code. */
+	$price['label'] = sprintf( __( 'Price (%s)', 'east-property' ), core_currency_label( core_display_currency() ) );
+
+	foreach ( array( 'min', 'max' ) as $bound ) {
+		if ( isset( $price['options'][ $bound ] ) ) {
+			$price['options'][ $bound ] = core_price_from_base( (int) $price['options'][ $bound ], 'min' === $bound ? 'floor' : 'ceil' );
+		}
+	}
+
+	unset( $price );
+
+	foreach ( (array) ( $search_tabs_data['categories'] ?? array() ) as $key => $category ) {
+		if ( isset( $category['defaults']['price'] ) && is_numeric( $category['defaults']['price'] ) ) {
+			$search_tabs_data['categories'][ $key ]['defaults']['price'] = core_price_from_base( (int) $category['defaults']['price'], 'ceil' );
+		}
+	}
 
 	return $search_tabs_data;
 }
@@ -348,7 +384,7 @@ function core_build_search_tabs_data( string $post_type, string $language, strin
 	$search_tabs_data['filters'] = array(
 		'location'      => array(
 			'label'   => __( 'Location', 'east-property' ),
-			'options' => get_locations( $listing_type ),
+			'options' => get_locations( $listing_type, core_requested_country() ),
 		),
 		'available'     => array(
 			'label'   => 'off-plan' === $listing_type ? __( 'Handover Year Before',
@@ -356,7 +392,8 @@ function core_build_search_tabs_data( string $post_type, string $language, strin
 			'options' => $delivery_dates,
 		),
 		'price'         => array(
-			'label'   => __( 'Price (AED)', 'east-property' ),
+			/* translators: %s: currency code. */
+			'label'   => sprintf( __( 'Price (%s)', 'east-property' ), core_currency_label( core_display_currency() ) ),
 			'options' => array(
 				'min' => $price_min,
 				'max' => $price_max,
@@ -381,6 +418,17 @@ function core_build_search_tabs_data( string $post_type, string $language, strin
 		),
 		'beds'          => get_filter_beds_options(),
 	);
+
+	$country_options = core_country_filter_options();
+
+	if ( ! empty( $country_options ) ) {
+		$search_tabs_data['filters'] = array(
+			'country' => array(
+				'label'   => __( 'Country', 'east-property' ),
+				'options' => $country_options,
+			),
+		) + $search_tabs_data['filters'];
+	}
 
 	$all_units_types = get_field_object( 'field_694ea57c4ae1f' );
 	if ( ! empty( $all_units_types ) ) {
@@ -409,7 +457,7 @@ function core_build_search_tabs_data( string $post_type, string $language, strin
 				),
 				'location' => array(
 					'label'   => __( 'District', 'east-property' ),
-					'options' => get_locations( $listing_type ),
+					'options' => get_locations( $listing_type, core_requested_country() ),
 				),
 			),
 		),
@@ -562,6 +610,12 @@ function core_has_active_result_filters( array $search_by, array $search_tabs_da
 		'beds'          => 'beds',
 		'baths'         => 'baths',
 	);
+
+	$country = $_GET['country'] ?? '';
+
+	if ( is_scalar( $country ) && ! in_array( sanitize_text_field( wp_unslash( (string) $country ) ), array( '', 'all' ), true ) ) {
+		return true;
+	}
 
 	foreach ( $params as $flag => $param ) {
 		$value = $_GET[ $param ] ?? '';
@@ -780,7 +834,7 @@ function core_property_filter_price_range( string $language ): array {
 			SELECT ROUND(SUM(unit_price) / COUNT(*)) AS avg_price
 			FROM (
 				SELECT p.ID AS property_id, u.ID AS unit_id,
-					MAX(COALESCE(NULLIF(pm_price.meta_value, '') + 0, 0)) AS unit_price
+					MAX(COALESCE(NULLIF(COALESCE(pm_price_base.meta_value, pm_price.meta_value), '') + 0, 0)) AS unit_price
 				FROM {$wpdb->postmeta} pm_link
 					JOIN {$wpdb->posts} u
 						ON u.ID = pm_link.post_id AND u.post_type = 'unit' AND u.post_status = 'publish'
@@ -794,6 +848,8 @@ function core_property_filter_price_range( string $language ): array {
 						ON p.ID = tr_m.object_id AND p.post_type = 'property' AND p.post_status = 'publish'
 					LEFT JOIN {$wpdb->postmeta} pm_price
 						ON pm_price.post_id = u.ID AND pm_price.meta_key = 'price'
+					LEFT JOIN {$wpdb->postmeta} pm_price_base
+						ON pm_price_base.post_id = u.ID AND pm_price_base.meta_key = 'price_base'
 					{$language_property}
 					{$language_unit}
 				WHERE pm_link.meta_key = 'property'
@@ -901,14 +957,15 @@ function get_properties_search_tabs_data(): array {
 	$search_tabs_data['filters'] = array(
 		'location'      => array(
 			'label'   => __( 'Location', 'east-property' ),
-			'options' => get_locations(),
+			'options' => get_locations( '', core_requested_country() ),
 		),
 		'available'     => array(
 			'label'   => __( 'Available', 'east-property' ),
 			'options' => $delivery_dates,
 		),
 		'price'         => array(
-			'label'   => __( 'Price (AED)', 'east-property' ),
+			/* translators: %s: currency code. */
+			'label'   => sprintf( __( 'Price (%s)', 'east-property' ), core_currency_label( core_display_currency() ) ),
 			'options' => array(
 				'min' => $price_min,
 				'max' => $price_max,
@@ -929,6 +986,17 @@ function get_properties_search_tabs_data(): array {
 		),
 		'beds'          => get_filter_beds_options(),
 	);
+
+	$country_options = core_country_filter_options();
+
+	if ( ! empty( $country_options ) ) {
+		$search_tabs_data['filters'] = array(
+			'country' => array(
+				'label'   => __( 'Country', 'east-property' ),
+				'options' => $country_options,
+			),
+		) + $search_tabs_data['filters'];
+	}
 
 	$all_units_types = get_field_object( 'field_694ea57c4ae1f' );
 	if ( ! empty( $all_units_types ) ) {
@@ -1107,11 +1175,12 @@ function get_developers_list(): array {
  *
  * @return array
  */
-function get_locations( string $listing_type = '' ): array {
+function get_locations( string $listing_type = '', string $country = '' ): array {
 	$listing_type = '' !== $listing_type && 'all' !== $listing_type
 		? core_sanitize_listing_type( $listing_type )
 		: '';
 
+	$country   = core_sanitize_country( $country );
 	$language  = core_get_current_language();
 	$cache_key = core_generate_cache_key(
 		'locations',
@@ -1120,6 +1189,7 @@ function get_locations( string $listing_type = '' ): array {
 		array(
 			'listing_type' => $listing_type,
 			'language'     => $language,
+			'country'      => $country,
 		),
 	);
 
@@ -1128,7 +1198,7 @@ function get_locations( string $listing_type = '' ): array {
 		$locations = wp_cache_get( $cache_key, 'locations' );
 
 		if ( false === $locations ) {
-			$locations = core_query_locations( $listing_type, $language );
+			$locations = core_query_locations( $listing_type, $language, $country );
 
 			wp_cache_set( $cache_key, $locations, 'locations', DAY_IN_SECONDS );
 		}
@@ -1160,11 +1230,19 @@ function get_locations( string $listing_type = '' ): array {
  *
  * @param string $listing_type Listing slug, already sanitized; empty counts every unit.
  * @param string $language Polylang slug; empty counts every language.
+ * @param string $country Country slug; empty counts every country.
  *
  * @return array
  */
-function core_query_locations( string $listing_type = '', string $language = '' ): array {
+function core_query_locations( string $listing_type = '', string $language = '', string $country = '' ): array {
 	global $wpdb;
+
+	$country_where = '';
+	$tt_ids        = '' === $country ? array() : core_country_location_tt_ids( $country );
+
+	if ( ! empty( $tt_ids ) ) {
+		$country_where = 'AND tt.term_taxonomy_id IN ( ' . implode( ',', $tt_ids ) . ' )';
+	}
 
 	$listing_join  = '';
 	$listing_where = '';
@@ -1207,6 +1285,7 @@ function core_query_locations( string $listing_type = '', string $language = '' 
 			INNER JOIN wp_term_taxonomy AS tt
 				ON tt.term_taxonomy_id = tr.term_taxonomy_id
 				AND tt.taxonomy = 'location'
+				{$country_where}
 			INNER JOIN wp_terms AS t
 				ON t.term_id = tt.term_id
 			{$language_join}
@@ -1228,6 +1307,33 @@ function core_query_locations( string $listing_type = '', string $language = '' 
 
 	return $results;
 }
+
+/**
+ * Districts of one country, for the location filter.
+ *
+ * The list depends on the country, so the dropdown is refilled instead of
+ * offering districts the chosen country does not hold.
+ *
+ * @return void
+ */
+function ajax_get_filter_locations(): void {
+	$country      = core_sanitize_country( (string) ( $_REQUEST['country'] ?? '' ) );
+	$listing_type = isset( $_REQUEST['listing_type'] )
+		? sanitize_text_field( wp_unslash( (string) $_REQUEST['listing_type'] ) )
+		: '';
+
+	unset( $_REQUEST['location'] );
+
+	wp_send_json_success(
+		array(
+			'country' => $country,
+			'options' => get_locations( $listing_type, $country ),
+		)
+	);
+}
+
+add_action( 'wp_ajax_nopriv_get_filter_locations', 'ajax_get_filter_locations' );
+add_action( 'wp_ajax_get_filter_locations', 'ajax_get_filter_locations' );
 
 /**
  * Current generation of the listing caches.
@@ -1271,7 +1377,7 @@ function ajax_get_property(): void {
 			array(
 				'total_items'    => $properties['total'] ?? count( $properties ),
 				'items_per_page' => PROPERTIES_PER_PAGE,
-				'current_href'   => $_REQUEST['current_href'],
+				'current_href'   => $_REQUEST['current_href'] ?? '',
 			)
 		);
 	} else {
@@ -1371,7 +1477,7 @@ function ajax_get_unit(): void {
 			array(
 				'total_items'    => $units['total'] ?? count( $units ),
 				'items_per_page' => $posts_per_page,
-				'current_href'   => $_REQUEST['current_href'],
+				'current_href'   => $_REQUEST['current_href'] ?? '',
 			)
 		);
 	} else {

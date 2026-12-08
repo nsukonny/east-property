@@ -26,7 +26,7 @@ get_component_template(
 		'labels' => Unit::build_labels( $unit ),
 		'image' => $unit['gallery'][0]['sizes']['featured-card'] ?? '',
 		'price' => $unit['price'] ? get_price_html( $unit['price'] ) : '',
-		'original_price' => $unit['original_price'] ? get_price_html( $unit['original_price'] ) : '',
+		'original_price' => $unit['original_price'] ? core_format_price( $unit['original_price'], core_post_currency( (int) $unit['ID'] ) ) : '',
 		'discount' => $unit['discount'] ?? null,
 		'gallery' => $unit['gallery'] ?? array(),
 		'title' => $unit['title'] ?? '',

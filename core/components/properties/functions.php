@@ -17,10 +17,15 @@ function get_properties( int $limit = - 1, bool $skip_filters = false, array $ar
 	$args['skip_filters']     = $skip_filters;
 	$args['limit']            = $limit;
 
+	if ( null !== core_request_price_bound( 'min_price' ) || null !== core_request_price_bound( 'max_price' ) ) {
+		$args['currency'] = core_display_currency();
+	}
+
 	$cache_key = core_generate_cache_key(
 		'properties',
 		'properties_listings',
 		array(
+			'country',
 			'location',
 			'available',
 			'developer',
@@ -183,10 +188,15 @@ function core_property_choice_label( string $value ): string {
 function get_map_properties( array $args = array() ): array {
 	$args['current_language'] = core_get_current_language();
 
+	if ( null !== core_request_price_bound( 'min_price' ) || null !== core_request_price_bound( 'max_price' ) ) {
+		$args['currency'] = core_display_currency();
+	}
+
 	$cache_key = core_generate_cache_key(
 		'map_properties',
 		'properties_listings',
 		array(
+			'country',
 			'location',
 			'available',
 			'developer',
@@ -393,6 +403,12 @@ function core_query_properties(
 	$where  = array( 'p.post_type = %s' );
 	$params = array( 'property' );
 
+	$country_where = core_country_listing_where( 'p.ID', (string) ( $args['country'] ?? '' ) );
+
+	if ( '' !== $country_where ) {
+		$where[] = $country_where;
+	}
+
 	if ( empty( $args['draft'] ) ) {
 		$where[]  = 'p.post_status = %s';
 		$params[] = 'publish';
@@ -483,9 +499,13 @@ function core_query_properties(
 	$location_filter = $args['location'] ?? $_REQUEST['location'] ?? '';
 	$location_filter = is_scalar( $location_filter ) ? (string) $location_filter : '';
 	if ( '' !== $location_filter && 'all' !== $location_filter ) {
-		$location = sanitize_title( wp_unslash( $location_filter ) );
-		$where[]  = 't_location.slug = %s';
-		$params[] = $location;
+		$scope_join = core_location_scope_join( 'p.ID', core_location_scope_term( wp_unslash( $location_filter ) ) );
+
+		if ( '' === $scope_join ) {
+			$where[] = '1 = 0';
+		} else {
+			$joins[] = $scope_join;
+		}
 	}
 
 	$joins[] = "LEFT JOIN {$wpdb->postmeta} AS pm_units_count
@@ -496,24 +516,26 @@ function core_query_properties(
 		$where[] = "CAST(COALESCE(pm_units_count.meta_value, '0') AS UNSIGNED) > 0";
 	}
 
-	$filter_min_price = is_numeric( $_REQUEST['min_price'] ?? null )
-		? (int) sanitize_text_field( wp_unslash( $_REQUEST['min_price'] ) )
-		: null;
-	$filter_max_price = is_numeric( $_REQUEST['max_price'] ?? null )
-		? (int) sanitize_text_field( wp_unslash( $_REQUEST['max_price'] ) )
-		: null;
+	$filter_min_price = core_request_price_bound( 'min_price' );
+	$filter_max_price = core_request_price_bound( 'max_price' );
 	if ( ! $skip_filters && ( null !== $filter_min_price || null !== $filter_max_price ) ) {
 		$joins[] = "
 			INNER JOIN {$wpdb->postmeta} AS pm_price
 				ON pm_price.post_id = p.ID
 				AND pm_price.meta_key = 'price'
+			LEFT JOIN {$wpdb->postmeta} AS pm_price_base
+				ON pm_price_base.post_id = p.ID
+				AND pm_price_base.meta_key = 'price_base'
 		";
+
+		$price_sql = 'COALESCE( CAST( pm_price_base.meta_value AS UNSIGNED ), CAST( pm_price.meta_value AS UNSIGNED ) )';
+
 		if ( null !== $filter_min_price ) {
-			$where[]  = 'CAST(pm_price.meta_value AS UNSIGNED) >= %d';
+			$where[]  = $price_sql . ' >= %d';
 			$params[] = $filter_min_price;
 		}
 		if ( null !== $filter_max_price ) {
-			$where[]  = 'CAST(pm_price.meta_value AS UNSIGNED) <= %d';
+			$where[]  = $price_sql . ' <= %d';
 			$params[] = $filter_max_price;
 		}
 	}
@@ -599,7 +621,7 @@ function core_query_properties(
 					MIN(sort_prices.min_price) AS min_price
 				FROM (
 					SELECT CAST(pm_sort_property.meta_value AS UNSIGNED) AS property_id,
-						MIN(NULLIF(CAST(pm_sort_price.meta_value AS UNSIGNED), 0)) AS min_price
+						MIN(NULLIF(CAST(COALESCE(pm_sort_price_base.meta_value, pm_sort_price.meta_value) AS UNSIGNED), 0)) AS min_price
 					FROM {$wpdb->posts} AS sort_unit
 					INNER JOIN {$wpdb->postmeta} AS pm_sort_property
 						ON pm_sort_property.post_id = sort_unit.ID
@@ -607,6 +629,9 @@ function core_query_properties(
 					INNER JOIN {$wpdb->postmeta} AS pm_sort_price
 						ON pm_sort_price.post_id = sort_unit.ID
 						AND pm_sort_price.meta_key = 'price'
+					LEFT JOIN {$wpdb->postmeta} AS pm_sort_price_base
+						ON pm_sort_price_base.post_id = sort_unit.ID
+						AND pm_sort_price_base.meta_key = 'price_base'
 					WHERE sort_unit.post_type = 'unit'
 						AND sort_unit.post_status = 'publish'
 					GROUP BY property_id
@@ -1030,4 +1055,19 @@ function core_refresh_units_count( int $property_id ): int {
 	update_post_meta( $property_id, 'units_count_expired', time() + DAY_IN_SECONDS );
 
 	return $count;
+}
+
+/**
+ * Arguments the projects listing is built with.
+ *
+ * Shared so the SEO layer asks get_properties() for the same cache key the
+ * template does, instead of running the listing a second time.
+ *
+ * @return array
+ */
+function core_properties_listing_args( array $scope = array() ): array {
+	return $scope + array(
+		'specifications' => true,
+		'galleries'      => true,
+	);
 }

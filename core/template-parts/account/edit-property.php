@@ -3,7 +3,9 @@
  * Add or edit property project template
  *
  * @var Entities\Property $property
- * @var $locations WP_Term[] of WP_Terms with location taxonomy
+ * @var $countries array<int,string> Country term id to name
+ * @var $country_id int Selected country term id
+ * @var $locations array<int,string> Location term id to label, inside the selected country
  */
 
 $property = $args['property'] ?? null;
@@ -13,6 +15,8 @@ if ( null !== $property && ! $property->exists() ) {
 
 $translations = null !== $property ? $property->get_translations() : array();
 
+$countries              = $args['countries'] ?? array();
+$country_id             = (int) ( $args['country_id'] ?? 0 );
 $locations              = $args['locations'] ?? array();
 $developers             = $args['developers'] ?? array();
 $property_type_options  = $args['property_type_options'] ?? array();
@@ -175,28 +179,46 @@ if ( ! empty( $translations ) && ! isset( $translations[ $current_language ] ) )
 								</div>
 
 								<div class="inputs-group">
-									<div class="input-group">
+									<div class="input-group half-width">
 										<?php
-										$location_items = array();
-										foreach ( $locations as $location ) {
-											$location_items[ $location->term_id ] = $location->name;
-										}
+										get_component_template(
+											'ui/dropdown',
+											array(
+												'input_name'     => $language['slug'] . '[country_id]',
+												'title'          => __( 'Country', 'east-property' ),
+												'selected_title' => $countries[ $country_id ] ?? __( 'Select', 'east-property' ),
+												'selected_key'   => $country_id ?: '',
+												'items'          => $countries,
+												'search_enabled' => false,
+												'lang_sync'      => 'country_id',
+											)
+										);
+										?>
+									</div>
+
+									<div class="input-group half-width">
+										<?php
+										$selected_location_id = $selected_location && isset( $locations[ $selected_location->term_id ] )
+											? (int) $selected_location->term_id
+											: 0;
 
 										get_component_template(
 											'ui/dropdown',
 											array(
 												'input_name'     => $language['slug'] . '[location_id]',
 												'title'          => __( 'Location', 'east-property' ),
-												'selected_title' => $selected_location->name ?? __( 'Select',
-														'east-property' ),
-												'selected_key'   => $selected_location->term_id ?? null,
-												'items'          => $location_items,
+												'selected_title' => $selected_location_id ? $locations[ $selected_location_id ]
+													: __( 'Select', 'east-property' ),
+												'selected_key'   => $selected_location_id ?: '',
+												'items'          => $locations,
 												'lang_sync'      => 'location_id',
 											)
 										);
 										?>
 									</div>
+								</div>
 
+								<div class="inputs-group">
 									<div class="input-group">
 										<?php
 										get_component_template(

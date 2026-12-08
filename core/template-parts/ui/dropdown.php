@@ -39,7 +39,7 @@ $info_text      = $args['info_text'] ?? '';
 		</div>
 	<?php } ?>
 
-	<div class="dropdown"<?php echo $lang_sync ? ' data-lang-sync="' . esc_attr( $lang_sync ) . '"' : ''; ?>>
+	<div class="dropdown" data-placeholder="<?php esc_attr_e( 'Select', 'east-property' ); ?>"<?php echo $lang_sync ? ' data-lang-sync="' . esc_attr( $lang_sync ) . '"' : ''; ?>>
 		<button class="dropdown-button" type="button">
 			<span class="dropdown-title">
 				<?php echo esc_html( $selected_title ); ?>

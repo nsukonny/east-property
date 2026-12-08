@@ -59,10 +59,15 @@ function get_units( $listing_type = '', int $limit = 25, $args = array() ): arra
 	$args['limit']            = $limit;
 	$args['listing_type']     = $listing_type;
 
+	if ( null !== core_request_price_bound( 'min_price' ) || null !== core_request_price_bound( 'max_price' ) ) {
+		$args['currency'] = core_display_currency();
+	}
+
 	$cache_key = core_generate_cache_key(
 		'units',
 		'units_listings',
 		array(
+			'country',
 			'location',
 			'available',
 			'developer',
@@ -137,6 +142,12 @@ function core_query_units( $listing_type, $args ): array {
 	$joins  = array( "LEFT JOIN {$wpdb->postmeta} AS pm_property ON pm_property.post_id = u.ID AND pm_property.meta_key = 'property'" );
 	$where  = array( 'u.post_type = %s' );
 	$params = array( 'unit' );
+
+	$country_where = core_country_listing_where( 'u.ID', (string) ( $args['country'] ?? '' ) );
+
+	if ( '' !== $country_where ) {
+		$where[] = $country_where;
+	}
 
 	if ( empty( $args['draft'] ) ) {
 		$where[]  = 'u.post_status = %s';
@@ -278,29 +289,24 @@ function core_query_units( $listing_type, $args ): array {
 	$location_filter = $args['location'] ?? $_REQUEST['location'] ?? '';
 	$location_filter = is_scalar( $location_filter ) ? (string) $location_filter : '';
 	if ( '' !== $location_filter && 'all' !== $location_filter ) {
-		$joins[]  = "
-			INNER JOIN {$wpdb->term_relationships} AS tr_location
-				ON tr_location.object_id = u.ID
-			INNER JOIN {$wpdb->term_taxonomy} AS tt_location
-				ON tt_location.term_taxonomy_id = tr_location.term_taxonomy_id
-				AND tt_location.taxonomy = 'location'
-			INNER JOIN {$wpdb->terms} AS t_location
-				ON t_location.term_id = tt_location.term_id
-		";
-		$where[]  = 't_location.slug = %s';
-		$params[] = sanitize_title( wp_unslash( $location_filter ) );
+		$scope_join = core_location_scope_join( 'u.ID', core_location_scope_term( wp_unslash( $location_filter ) ) );
+
+		if ( '' === $scope_join ) {
+			$where[] = '1 = 0';
+		} else {
+			array_unshift( $joins, $scope_join );
+		}
 	}
 
-	$filter_min_price = is_numeric( $_REQUEST['min_price'] ?? null )
-		? (int) sanitize_text_field( wp_unslash( $_REQUEST['min_price'] ) )
-		: null;
-	$filter_max_price = is_numeric( $_REQUEST['max_price'] ?? null )
-		? (int) sanitize_text_field( wp_unslash( $_REQUEST['max_price'] ) )
-		: null;
+	$filter_min_price = core_request_price_bound( 'min_price' );
+	$filter_max_price = core_request_price_bound( 'max_price' );
 	$joins[]          = "
 			LEFT JOIN {$wpdb->postmeta} AS pm_price
 				ON pm_price.post_id = u.ID
 				AND pm_price.meta_key = 'price'
+			LEFT JOIN {$wpdb->postmeta} AS pm_price_base
+				ON pm_price_base.post_id = u.ID
+				AND pm_price_base.meta_key = 'price_base'
 			LEFT JOIN {$wpdb->postmeta} AS pm_original_price
 				ON pm_original_price.post_id = u.ID
 				AND pm_original_price.meta_key = 'original_price'
@@ -308,12 +314,14 @@ function core_query_units( $listing_type, $args ): array {
 				ON pm_discount.post_id = u.ID
 				AND pm_discount.meta_key = 'discount'
 		";
+	$price_sql = 'COALESCE( CAST( pm_price_base.meta_value AS UNSIGNED ), CAST( pm_price.meta_value AS UNSIGNED ) )';
+
 	if ( null !== $filter_min_price ) {
-		$where[]  = 'CAST(pm_price.meta_value AS UNSIGNED) >= %d';
+		$where[]  = $price_sql . ' >= %d';
 		$params[] = $filter_min_price;
 	}
 	if ( null !== $filter_max_price ) {
-		$where[]  = 'CAST(pm_price.meta_value AS UNSIGNED) <= %d';
+		$where[]  = $price_sql . ' <= %d';
 		$params[] = $filter_max_price;
 	}
 
@@ -420,8 +428,8 @@ function core_query_units( $listing_type, $args ): array {
 	}
 
 	$orders    = array(
-		'price_desc'   => 'COALESCE(CAST(pm_price.meta_value AS UNSIGNED), 0) = 0, CAST(pm_price.meta_value AS UNSIGNED) DESC, u.ID DESC',
-		'price_asc'    => 'COALESCE(CAST(pm_price.meta_value AS UNSIGNED), 0) = 0, CAST(pm_price.meta_value AS UNSIGNED) ASC, u.ID DESC',
+		'price_desc'   => 'COALESCE( ' . $price_sql . ', 0 ) = 0, ' . $price_sql . ' DESC, u.ID DESC',
+		'price_asc'    => 'COALESCE( ' . $price_sql . ', 0 ) = 0, ' . $price_sql . ' ASC, u.ID DESC',
 		'newest'       => 'u.post_date DESC, u.ID DESC',
 		'oldest'       => 'u.post_date ASC, u.ID ASC',
 		'handover_asc' => "COALESCE(pm_label_delivery.meta_value, '') = '', pm_label_delivery.meta_value ASC, u.ID DESC",
@@ -454,7 +462,7 @@ function core_query_units( $listing_type, $args ): array {
 			pm_beds.meta_value AS bedrooms,
 			pm_baths.meta_value AS bathrooms,
 			pm_area.meta_value AS area_size,
-			pm_price.meta_value AS price,
+			COALESCE( pm_price_base.meta_value, pm_price.meta_value ) AS price,
 			pm_original_price.meta_value AS original_price,
 			pm_discount.meta_value AS discount,
 			pm_boost_score.meta_value AS boost_score,

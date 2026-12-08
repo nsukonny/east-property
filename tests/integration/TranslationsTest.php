@@ -68,13 +68,11 @@ class TranslationsTest extends TestCase {
 	}
 
 	/**
-	 * A unit without translations loses its project segment when its link is built in another language, and the link then answers 301.
+	 * A unit without translations keeps its project segment when its link is built in another language.
 	 *
-	 * ACF loads the project through WP_Query, which Polylang limits to the current language.
-	 *
-	 * @group known-issues
+	 * ACF loads the project through WP_Query, which Polylang limits to the current language; the unit's own stored project is the fallback.
 	 */
-	public function test_link_built_in_another_language_loses_the_project_segment() {
+	public function test_link_built_in_another_language_keeps_the_project_segment() {
 		$project_ru = $this->create_property(
 			array(
 				'slug'     => 'marina-heights-ru',
@@ -89,7 +87,7 @@ class TranslationsTest extends TestCase {
 			)
 		);
 
-		$this->assertSame( home_url( '/ru/property/studiya-s-vidom/' ), get_permalink( $unit_ru ) );
+		$this->assertSame( home_url( '/ru/property/marina-heights-ru/studiya-s-vidom/' ), get_permalink( $unit_ru ) );
 	}
 
 	/**

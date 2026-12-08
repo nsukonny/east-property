@@ -20,10 +20,6 @@ if ( ! $location instanceof WP_Term ) {
 	return;
 }
 
-// The listing reads the district from the request, the same way /projects/?location= does.
-$_REQUEST['location'] = $location->slug;
-$_GET['location']     = $location->slug;
-
 get_header( null, array( 'color' => 'sand' ) );
 
 get_template_part(

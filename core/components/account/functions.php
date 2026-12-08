@@ -604,6 +604,11 @@ function core_handle_account_register(): void {
 		show_notify_error( 'account?tab=register', 'security_error' );
 	}
 
+	$raw_first_name = (string) wp_unslash( $_POST['first_name'] ?? '' );
+	if ( mb_strlen( $raw_first_name ) > 80 || ! preg_match( "/^[\p{L}\p{M}][\p{L}\p{M} '\x{2019}\-]*$/u", $raw_first_name ) ) {
+		show_notify_error( 'account?tab=register', 'security_error' );
+	}
+
 	$email         = sanitize_email( wp_unslash( $_POST['user_email'] ?? '' ) );
 	$password      = (string) wp_unslash( $_POST['user_password'] ?? '' );
 	$first_name    = sanitize_text_field( wp_unslash( $_POST['first_name'] ?? '' ) );
@@ -1004,8 +1009,42 @@ function core_validate_property_translation(
 		}
 	}
 
+	$country_id  = absint( $property_data['country_id'] ?? 0 );
+	$location_id = absint( $property_data['location_id'] ?? 0 );
+	if ( $country_id < 1 || ! core_location_is_country( $country_id ) ) {
+		$errors[] = __( 'Please select a valid country.', 'east-property' );
+	} elseif ( $location_id > 0 && ( $location_id === $country_id || core_location_country( $location_id ) !== $country_id ) ) {
+		$errors[] = $shared['location_id'];
+	}
+
 	return $errors;
 }
+
+/**
+ * Locations of the country picked in the project form.
+ *
+ * @return void
+ */
+function core_ajax_account_locations(): void {
+	check_ajax_referer( 'get_filtered_properties' );
+
+	if ( ! is_user_logged_in() ) {
+		wp_send_json_error( null, 403 );
+	}
+
+	$options = array();
+
+	foreach ( core_country_location_choices( absint( $_POST['country_id'] ?? 0 ) ) as $id => $name ) {
+		$options[] = array(
+			'id'   => $id,
+			'name' => $name,
+		);
+	}
+
+	wp_send_json_success( array( 'options' => $options ) );
+}
+
+add_action( 'wp_ajax_core_account_locations', 'core_ajax_account_locations' );
 
 /**
  * Insert or update the property translation for the given language.
@@ -1697,7 +1736,17 @@ function send_email_verification_token( WP_User|false $user ): void {
 
 	$verify_email_link = core_home_url( '/account/?verify_email_token=' . $verification_token );
 
-	$html = __( 'Hello ', 'east-property' ) . $user->display_name . '.';
+    if (mb_strlen( $user->display_name ) > 80 || ! preg_match( "/^[\p{L}\p{M}][\p{L}\p{M} '\x{2019}\-]*$/u", $user->display_name )) {
+        show_notify_error( 'account?tab=register', 'security_error' );
+    }
+
+	$display_name = sanitize_text_field( wp_unslash( $user->display_name ) );
+    $display_name = trim( preg_replace(
+                              array( '~(?:https?://|www\.)\S+~iu', "/[^\p{L}\p{M} '\x{2019}\-]/u" ),
+                              '',
+                              $display_name) ?? '' );
+
+	$html = __( 'Hello ', 'east-property' ) . $display_name . '.';
 	$html .= '<br><br>';
 	$html .= __( 'Thank you for registering with', 'east-property' ) . ' ' . PROJECT_NAME . '.';
 	$html .= '<br><br>';
@@ -1718,7 +1767,7 @@ function send_email_verification_token( WP_User|false $user ): void {
 		null,
 		array(
 			'email'   => $user->user_email,
-			'subject' => __( 'Verify your email address', 'east-property' ),
+            'subject' => __( 'Verify your email address on East-Property', 'east-property' ),
 			'content' => $html,
 		)
 	);
