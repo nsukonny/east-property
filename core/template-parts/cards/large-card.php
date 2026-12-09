@@ -15,7 +15,7 @@ $url            = $args['url'] ?? '#';
 $edit_link      = $args['edit_link'] ?? '';
 $is_can_boost   = $args['is_can_boost'] ?? false;
 
-if ( empty( $card_title ) || empty( $price ) || empty( $gallery ) ) {
+if ( empty( $card_title ) || empty( $gallery ) || ( empty( $price ) && empty( $edit_link ) ) ) {
 	return;
 }
 
