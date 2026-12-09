@@ -1071,3 +1071,82 @@ function core_properties_listing_args( array $scope = array() ): array {
 		'galleries'      => true,
 	);
 }
+
+/**
+ * Reset the project listings when a public project is saved, published or unpublished.
+ *
+ * @param int          $post_id     Post id.
+ * @param WP_Post      $post        Post after the save.
+ * @param bool         $update      Whether it was an update.
+ * @param WP_Post|null $post_before Post before the save.
+ *
+ * @return void
+ */
+function core_flush_properties_on_save( int $post_id, WP_Post $post, bool $update, ?WP_Post $post_before ): void {
+	if ( 'property' !== $post->post_type ) {
+		return;
+	}
+
+	if ( 'publish' === $post->post_status || ( $post_before && 'publish' === $post_before->post_status ) ) {
+		wp_cache_set_last_changed( 'properties_listings' );
+	}
+}
+
+add_action( 'wp_after_insert_post', 'core_flush_properties_on_save', 10, 4 );
+
+/**
+ * Reset the project listings when a published project is deleted.
+ *
+ * @param int     $post_id Post id.
+ * @param WP_Post $post    Deleted post.
+ *
+ * @return void
+ */
+function core_flush_properties_on_delete( int $post_id, WP_Post $post ): void {
+	if ( 'property' === $post->post_type && 'publish' === $post->post_status ) {
+		wp_cache_set_last_changed( 'properties_listings' );
+	}
+}
+
+add_action( 'after_delete_post', 'core_flush_properties_on_delete', 10, 2 );
+
+/**
+ * Reset the project listings when a project gains its first unit or loses the last one.
+ *
+ * @param int    $meta_id    Meta id.
+ * @param int    $post_id    Post id.
+ * @param string $meta_key   Meta key.
+ * @param mixed  $meta_value New value.
+ *
+ * @return void
+ */
+function core_flush_properties_on_units_count( $meta_id, $post_id, $meta_key, $meta_value ): void {
+	if ( 'units_count' !== $meta_key || 'property' !== get_post_type( (int) $post_id ) ) {
+		return;
+	}
+
+	$was_listed = (int) get_post_meta( (int) $post_id, 'units_count', true ) > 0;
+
+	if ( $was_listed !== (int) $meta_value > 0 ) {
+		wp_cache_set_last_changed( 'properties_listings' );
+	}
+}
+
+add_action( 'update_post_meta', 'core_flush_properties_on_units_count', 10, 4 );
+
+/**
+ * Reset the project listings when a project gets its first unit counter above zero.
+ *
+ * @param int    $post_id    Post id.
+ * @param string $meta_key   Meta key.
+ * @param mixed  $meta_value Value.
+ *
+ * @return void
+ */
+function core_flush_properties_on_units_count_added( $post_id, $meta_key, $meta_value ): void {
+	if ( 'units_count' === $meta_key && (int) $meta_value > 0 && 'property' === get_post_type( (int) $post_id ) ) {
+		wp_cache_set_last_changed( 'properties_listings' );
+	}
+}
+
+add_action( 'add_post_meta', 'core_flush_properties_on_units_count_added', 10, 3 );

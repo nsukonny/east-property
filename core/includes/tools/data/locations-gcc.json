@@ -257,19 +257,7 @@
     },
     {
      "name": "Duqm",
-     "areas": [
-      {
-       "name": "Al Duqum",
-       "kind": "district",
-       "foreign": "freehold",
-       "aliases": [
-        "Duqm",
-        "SEZAD"
-       ],
-       "note": "SEZ law (RD 38/2025, Art. 42): freehold only for residential units sold by licensed SEZ developers; land stays usufruct",
-       "source": "https://www.bayut.om/en/al-wusta/properties-for-sale-in-al-duqum/"
-      }
-     ]
+     "areas": []
     },
     {
      "name": "Barka",
@@ -550,13 +538,6 @@
       },
       {
        "name": "Fox Hills",
-       "kind": "district",
-       "foreign": "freehold",
-       "note": "Lusail, zone 69",
-       "source": "https://www.propertyfinder.qa/en/buy/lusail/properties-for-sale.html"
-      },
-      {
-       "name": "Waterfront Residential",
        "kind": "district",
        "foreign": "freehold",
        "note": "Lusail, zone 69",
