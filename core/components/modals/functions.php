@@ -8,6 +8,10 @@
 function ajax_reset_password(): void {
 	check_ajax_referer( 'get_filtered_properties' );
 
+	if ( ! core_captcha_verify( 'reset' ) ) {
+		wp_send_json_error( array( 'message' => __( 'We could not confirm that you are not a robot. Please try again.', 'east-property' ) ) );
+	}
+
 	$email = isset( $_POST['email'] ) ? sanitize_email( $_POST['email'] ) : '';
 	if ( empty( $email ) ) {
 		wp_send_json_error( array( 'message' => __( 'Email is required.' , 'east-property' ) ) );

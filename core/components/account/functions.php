@@ -323,9 +323,9 @@ function core_get_account_filters_form( string $list, array $filters, array $opt
 		$fields = array(
 			'location'  => $location,
 			'developer' => array(
-							   'all' => __( 'Any Developers',
-								   'east-property' ),
-						   ) + ( $options['developers'] ?? array() ),
+				               'all' => __( 'Any Developers',
+					               'east-property' ),
+			               ) + ( $options['developers'] ?? array() ),
 			'status'    => $status,
 		);
 	} else {
@@ -345,9 +345,9 @@ function core_get_account_filters_form( string $list, array $filters, array $opt
 
 		$fields = array(
 			'listing_type' => array(
-								  'all' => __( 'All listing types',
-									  'east-property' ),
-							  ) + core_get_listing_type_choices(),
+				                  'all' => __( 'All listing types',
+					                  'east-property' ),
+			                  ) + core_get_listing_type_choices(),
 			'location'     => $location,
 			'beds'         => $beds,
 			'type'         => $types,
@@ -501,6 +501,10 @@ function core_handle_account_login(): void {
 		show_notify_error( 'account', 'security_error' );
 	}
 
+	if ( ! core_captcha_verify( 'login' ) ) {
+		show_notify_error( 'account', 'captcha_error' );
+	}
+
 	$user_login = sanitize_text_field( wp_unslash( $_POST['log'] ?? '' ) );
 	$password   = (string) wp_unslash( $_POST['pwd'] ?? '' );
 	$remember   = ! empty( $_POST['rememberme'] );
@@ -602,6 +606,10 @@ function core_handle_account_register(): void {
 	$nonce = $_POST['core_account_register_nonce'] ?? '';
 	if ( ! wp_verify_nonce( $nonce, 'core_account_register' ) ) {
 		show_notify_error( 'account?tab=register', 'security_error' );
+	}
+
+	if ( ! core_captcha_verify( 'register' ) ) {
+		show_notify_error( 'account?tab=register', 'captcha_error' );
 	}
 
 	$raw_first_name = (string) wp_unslash( $_POST['first_name'] ?? '' );
@@ -1013,7 +1021,7 @@ function core_validate_property_translation(
 	$location_id = absint( $property_data['location_id'] ?? 0 );
 	if ( $country_id < 1 || ! core_location_is_country( $country_id ) ) {
 		$errors[] = __( 'Please select a valid country.', 'east-property' );
-	} elseif ( $location_id > 0 && ( $location_id === $country_id || core_location_country( $location_id ) !== $country_id ) ) {
+	} else if ( $location_id > 0 && ( $location_id === $country_id || core_location_country( $location_id ) !== $country_id ) ) {
 		$errors[] = $shared['location_id'];
 	}
 
@@ -1347,10 +1355,10 @@ function ajax_get_property_presets(): void {
 		foreach ( $property_images as $property_image ) {
 			?>
 			<div class="uploader-item"
-				 data-id="<?php echo esc_attr( $property_image['ID'] ); ?>"
-				 data-url="<?php echo esc_url( $property_image['sizes']['large'] ); ?>">
+			     data-id="<?php echo esc_attr( $property_image['ID'] ); ?>"
+			     data-url="<?php echo esc_url( $property_image['sizes']['large'] ); ?>">
 				<img src="<?php echo esc_url( $property_image['sizes']['thumbnail'] ); ?>"
-					 alt="<?php esc_html_e( 'Property image', 'east-property' ); ?>">
+				     alt="<?php esc_html_e( 'Property image', 'east-property' ); ?>">
 			</div>
 			<?php
 		}
@@ -1736,15 +1744,15 @@ function send_email_verification_token( WP_User|false $user ): void {
 
 	$verify_email_link = core_home_url( '/account/?verify_email_token=' . $verification_token );
 
-    if (mb_strlen( $user->display_name ) > 80 || ! preg_match( "/^[\p{L}\p{M}][\p{L}\p{M} '\x{2019}\-]*$/u", $user->display_name )) {
-        show_notify_error( 'account?tab=register', 'security_error' );
-    }
+	if ( mb_strlen( $user->display_name ) > 80 || ! preg_match( "/^[\p{L}\p{M}][\p{L}\p{M} '\x{2019}\-]*$/u", $user->display_name ) ) {
+		show_notify_error( 'account?tab=register', 'security_error' );
+	}
 
 	$display_name = sanitize_text_field( wp_unslash( $user->display_name ) );
-    $display_name = trim( preg_replace(
-                              array( '~(?:https?://|www\.)\S+~iu', "/[^\p{L}\p{M} '\x{2019}\-]/u" ),
-                              '',
-                              $display_name) ?? '' );
+	$display_name = trim( preg_replace(
+		                      array( '~(?:https?://|www\.)\S+~iu', "/[^\p{L}\p{M} '\x{2019}\-]/u" ),
+		                      '',
+		                      $display_name ) ?? '' );
 
 	$html = __( 'Hello ', 'east-property' ) . $display_name . '.';
 	$html .= '<br><br>';
@@ -1767,7 +1775,7 @@ function send_email_verification_token( WP_User|false $user ): void {
 		null,
 		array(
 			'email'   => $user->user_email,
-            'subject' => __( 'Verify your email address on East-Property', 'east-property' ),
+			'subject' => __( 'Verify your email address on East-Property', 'east-property' ),
 			'content' => $html,
 		)
 	);
@@ -1950,9 +1958,9 @@ function ajax_verify_distress(): void {
 	wp_send_json_error(
 		array(
 			'message' => __(
-							 'This property is not a distress deal. Below Market Score : ',
-							 'east-property'
-						 ) . $below_market_score,
+				             'This property is not a distress deal. Below Market Score : ',
+				             'east-property'
+			             ) . $below_market_score,
 		)
 	);
 }
@@ -2000,7 +2008,7 @@ function core_can_preview_listing( int $post_id ): bool {
 	}
 
 	return is_user_logged_in()
-		   && ( (int) $post->post_author === get_current_user_id() || current_user_can( 'manage_options' ) );
+	       && ( (int) $post->post_author === get_current_user_id() || current_user_can( 'manage_options' ) );
 }
 
 /**
@@ -2103,8 +2111,8 @@ function core_format_phone( string $number ): string {
 /**
  * Saved numbers of one field by language.
  *
- * @param Estate_User $user  User to read.
- * @param string      $field phone or whatsapp.
+ * @param Estate_User $user User to read.
+ * @param string $field phone or whatsapp.
  *
  * @return array<string, string>
  */

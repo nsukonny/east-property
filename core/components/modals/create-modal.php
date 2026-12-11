@@ -145,6 +145,7 @@ $redirect_to = core_home_url( '/account/' );
 						</span>
 					</label>
 				</div>
+				<?php core_captcha_placeholder(); ?>
 				<div class="submit-group between">
 					<button class="button green orange sm" type="submit" disabled="disabled">
 						<?php esc_html_e( 'Create account', 'east-property' ); ?>

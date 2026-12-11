@@ -9,7 +9,7 @@
 					<img src="<?php echo THEME_URL; ?>/assets/img/close.svg" width="24" height="24" alt="Close icon">
 				</button>
 			</div>
-			<form name="forgot-password-form" method="post"
+			<form name="forgot-password-form" method="post" data-captcha="reset"
 			      action="<?php echo esc_url( core_home_url( '/account/?action=reset_password' ) ); ?>">
 				<fieldset>
 					<label for="forgot_email">
@@ -18,6 +18,7 @@
 						       placeholder="<?php _e( 'Email or username' , 'east-property' ); ?>" required>
 					</label>
 				</fieldset>
+				<?php core_captcha_placeholder(); ?>
 				<div class="submit-group between">
 					<button class="button link" type="button" data-modal-open="signin-modal">
 						<?php esc_html_e( 'Sign in' , 'east-property' ); ?>
