@@ -101,11 +101,16 @@ const renderCaptcha = (form, config) => {
 			action: captchaAction(form),
 			theme: 'light',
 			language: language || 'auto',
+			execution: 'execute',
+			'refresh-expired': 'manual',
 			callback: () => captchaAnswered(form),
 			'error-callback': () => captchaAnswered(form),
+			'expired-callback': () => api.reset(id),
 		});
 
-		return {execute: () => {}, reset: () => api.reset(id)};
+		api.execute(id);
+
+		return {execute: () => api.execute(id), reset: () => api.reset(id)};
 	});
 
 	form.captchaWidget.catch(() => {
