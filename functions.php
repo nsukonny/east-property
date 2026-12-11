@@ -72,7 +72,6 @@ function add_theme_styles(): void {
 		array(
 			'ajax_url'    => admin_url( 'admin-ajax.php' ),
 			'_ajax_nonce' => wp_create_nonce( 'get_filtered_properties' ),
-			'captcha'     => function_exists( 'core_captcha_client' ) ? core_captcha_client() : array(),
 			'noImage'     => function_exists( 'core_no_image_url' ) ? core_no_image_url() : '',
 			'languages'   => function_exists( 'pll_languages_list' ) ? pll_languages_list() : array(),
 			'language'    => function_exists( 'core_get_current_language' ) ? core_get_current_language() : 'en',

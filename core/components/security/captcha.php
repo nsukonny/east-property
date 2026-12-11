@@ -48,7 +48,7 @@ function core_captcha_provider(): string {
 }
 
 /**
- * Provider and site key for the browser; CAPTCHA_VISIBLE=1 puts SmartCaptcha into test mode locally.
+ * Provider and site key for the browser of this route; CAPTCHA_VISIBLE=1 puts SmartCaptcha into test mode locally.
  *
  * @return array{provider:string,sitekey:string,visible:bool}
  */
@@ -63,15 +63,29 @@ function core_captcha_client(): array {
 }
 
 /**
- * Place the widget renders into, sized in advance so the form does not jump.
+ * Send the captcha settings of this route; asked by the browser, so the page cache never holds them.
+ *
+ * @return void
+ */
+function core_ajax_captcha_config(): void {
+	wp_send_json_success( core_captcha_client() );
+}
+
+add_action( 'wp_ajax_core_captcha_config', 'core_ajax_captcha_config' );
+add_action( 'wp_ajax_nopriv_core_captcha_config', 'core_ajax_captcha_config' );
+
+/**
+ * Place the widget renders into, the same for every route so a cached page fits any visitor.
  *
  * @return void
  */
 function core_captcha_placeholder(): void {
-	$provider = core_captcha_provider();
+	foreach ( core_captcha_keys() as $keys ) {
+		if ( '' !== $keys['site'] && '' !== $keys['secret'] ) {
+			echo '<div class="captcha-widget" data-captcha-widget></div>';
 
-	if ( '' !== $provider ) {
-		printf( '<div class="captcha-widget captcha-widget--%s" data-captcha-widget></div>', esc_attr( $provider ) );
+			return;
+		}
 	}
 }
 

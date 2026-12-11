@@ -1,5 +1,11 @@
-.captcha-widget--turnstile {
+.captcha-widget {
 	min-height: 65px;
 	margin-bottom: 16px;
 	line-height: 0;
+}
+
+.captcha-widget--smartcaptcha,
+.captcha-widget--off {
+	min-height: 0;
+	margin-bottom: 0;
 }

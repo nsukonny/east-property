@@ -94,9 +94,12 @@ const initForgotModal = () => {
 		if (forgotForm.dataset.captchaPending) return;
 		forgotForm.dataset.captchaPending = '1';
 
-		await captchaToken(forgotForm);
+		const send = await captchaToken(forgotForm);
 
 		delete forgotForm.dataset.captchaPending;
+
+		if (!send) return;
+
 		modal.classList.add('preloader');
 
 		let formData = new FormData(forgotForm);
