@@ -4,6 +4,17 @@
  */
 
 /**
+ * Whether the request reached the origin through a trusted reverse proxy, such as the Moscow one.
+ *
+ * @return bool
+ */
+function core_is_trusted_proxy_request(): bool {
+	$remote = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : '';
+
+	return in_array( $remote, (array) apply_filters( 'core_trusted_proxies', array( '200.165.225.181' ) ), true );
+}
+
+/**
  * Close users API for not authorized users
  */
 add_filter( 'rest_pre_dispatch', function ( $result, $server, $request ) {

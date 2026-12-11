@@ -20,6 +20,7 @@ $codes = array(
 	),
 	'error'         => array(
 		'security_error'             => __( 'Security error. Please try again.' , 'east-property' ),
+		'captcha_error'              => __( 'We could not confirm that you are not a robot. Please try again.' , 'east-property' ),
 		'validation_error'           => __( 'Validation error. Please check your input and try again.' , 'east-property' ),
 		'credentials_empty'          => __( 'Please enter login and password.' , 'east-property' ),
 		'required_fields'            => __( 'Please fill in all required fields.' , 'east-property' ),

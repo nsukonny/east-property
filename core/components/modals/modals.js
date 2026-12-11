@@ -1,3 +1,5 @@
+import {captchaToken, captchaReset} from '../security/captcha.js';
+
 document.addEventListener('DOMContentLoaded', () => {
 	'use strict'
 
@@ -74,7 +76,7 @@ const initForgotModal = () => {
 	const signInModal = document.querySelector('.signin-modal'),
 		signInModalClose = signInModal?.querySelector('.modal-close');
 
-	forgotForm.addEventListener('submit', e => {
+	forgotForm.addEventListener('submit', async e => {
 		e.preventDefault();
 
 		const modalWrapper = forgotForm.closest('.modal-wrapper'),
@@ -88,6 +90,15 @@ const initForgotModal = () => {
 			window.showNotification('Please enter your email', 'error');
 			return;
 		}
+
+		if (forgotForm.dataset.captchaPending) return;
+		forgotForm.dataset.captchaPending = '1';
+
+		const send = await captchaToken(forgotForm);
+
+		delete forgotForm.dataset.captchaPending;
+
+		if (!send) return;
 
 		modal.classList.add('preloader');
 
@@ -105,6 +116,7 @@ const initForgotModal = () => {
 			.then(response => {
 				setTimeout(() => {
 					modal.classList.remove('preloader');
+					captchaReset(forgotForm);
 					closeModal?.click();
 					signInModalClose?.click();
 
@@ -120,6 +132,7 @@ const initForgotModal = () => {
 			.catch(error => {
 				setTimeout(() => {
 					modal.classList.remove('preloader');
+					captchaReset(forgotForm);
 					closeModal?.click();
 					signInModalClose?.click();
 					window.showNotification(error, 'error');

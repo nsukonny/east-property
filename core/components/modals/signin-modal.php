@@ -38,6 +38,7 @@ $redirect_to = core_home_url( '/account/' );
 						<input type="password" id="distress-account-pwd" name="pwd" required>
 					</label>
 				</fieldset>
+				<?php core_captcha_placeholder(); ?>
 				<div class="submit-group between">
 					<button class="button green orange sm" type="submit">
 						<?php esc_html_e( 'Sign in' , 'east-property' ); ?>

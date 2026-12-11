@@ -53,6 +53,7 @@ $redirect_to = core_home_url( '/account?tab=account' );
 								<input type="password" id="account-pwd" name="pwd" required>
 							</label>
 						</fieldset>
+						<?php core_captcha_placeholder(); ?>
 						<div class="submit-group between">
 							<?php
 							get_template_part(
@@ -217,6 +218,7 @@ $redirect_to = core_home_url( '/account?tab=account' );
 										</span>
 									</label>
 								</div>
+								<?php core_captcha_placeholder(); ?>
 								<div class="submit-unit-bottom">
 									<button class="button green orange xl" type="submit" disabled="disabled">
 										<?php esc_html_e( 'Create account', 'east-property' ); ?>
