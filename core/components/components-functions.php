@@ -226,6 +226,18 @@ function core_after_response( callable $callback ): void {
 }
 
 /**
+ * Placeholder picture from the theme settings, the bundled one when it is not set.
+ *
+ * @return string
+ */
+function core_no_image_url(): string {
+	$image = function_exists( 'get_field' ) ? get_field( 'no_image', 'option' ) : null;
+	$url   = is_array( $image ) ? (string) ( $image['sizes']['large'] ?? $image['url'] ?? '' ) : '';
+
+	return '' !== $url ? $url : THEME_URL . '/assets/img/no-image.jpg';
+}
+
+/**
  * Get property price
  *
  * @param $price
