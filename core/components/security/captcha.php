@@ -135,7 +135,7 @@ function core_captcha_allowed_for(): bool {
 	$allowed_logins        = array_map( 'trim', explode( ',', $allowed_logins_string ) );
 	$current_user          = $_REQUEST['log'] ?? '';
 
-	return ! empty( $allowed_logins ) && in_array( $current_user, $allowed_logins, true );
+	return ! empty( $current_user ) && ! empty( $allowed_logins ) && in_array( $current_user, $allowed_logins, true );
 }
 
 /**
