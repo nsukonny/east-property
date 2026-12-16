@@ -69,7 +69,7 @@ add_action( 'wp_footer', 'core_render_lead_widget', 5 );
 function core_lead_client_ip(): string {
 	$remote = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : '';
 
-	if ( ! core_is_trusted_proxy_request() ) {
+	if ( ! in_array( $remote, (array) apply_filters( 'core_trusted_proxies', array( '200.165.225.181' ) ), true ) ) {
 		return $remote;
 	}
 

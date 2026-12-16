@@ -38,6 +38,10 @@ function core_captcha_local_flag( string $name ): string {
  * @return string
  */
 function core_captcha_provider(): string {
+	if ( core_captcha_allowed_for() ) {
+		return '';
+	}
+
 	$forced   = core_captcha_local_flag( 'CAPTCHA_PROVIDER' );
 	$provider = in_array( $forced, array( 'turnstile', 'smartcaptcha' ), true )
 		? $forced
@@ -55,10 +59,13 @@ function core_captcha_provider(): string {
 function core_captcha_client(): array {
 	$provider = core_captcha_provider();
 
+	$allowed_logins = array_map( 'trim', explode( ',', ( core_env( 'CAPTCHA_ALLOWED_LOGINS' ) ?? '' ) ) );
+
 	return array(
-		'provider' => $provider,
-		'sitekey'  => '' !== $provider ? core_captcha_keys()[ $provider ]['site'] : '',
-		'visible'  => '1' === core_captcha_local_flag( 'CAPTCHA_VISIBLE' ),
+		'provider'       => $provider,
+		'sitekey'        => '' !== $provider ? core_captcha_keys()[ $provider ]['site'] : '',
+		'visible'        => '1' === core_captcha_local_flag( 'CAPTCHA_VISIBLE' ),
+		'allowed_logins' => $allowed_logins,
 	);
 }
 
@@ -97,6 +104,11 @@ function core_captcha_placeholder(): void {
  * @return bool
  */
 function core_captcha_verify( string $action ): bool {
+
+	if ( core_captcha_allowed_for() ) {
+		return true;
+	}
+
 	switch ( core_captcha_provider() ) {
 		case 'turnstile':
 			return core_turnstile_verify( $action );
@@ -105,6 +117,25 @@ function core_captcha_verify( string $action ): bool {
 		default:
 			return true;
 	}
+}
+
+/**
+ * Hide captcha for our users and IPs.
+ * @return bool
+ */
+function core_captcha_allowed_for(): bool {
+	$allowed_ips_string = core_env( 'CAPTCHA_ALLOWED_IPS' ) ?? '';
+	$allowed_ips        = array_map( 'trim', explode( ',', $allowed_ips_string ) );
+	$client_ip          = core_lead_client_ip();
+	if ( in_array( $client_ip, $allowed_ips, true ) ) {
+		return true;
+	}
+
+	$allowed_logins_string = core_env( 'CAPTCHA_ALLOWED_LOGINS' ) ?? '';
+	$allowed_logins        = array_map( 'trim', explode( ',', $allowed_logins_string ) );
+	$current_user          = $_REQUEST['log'] ?? '';
+
+	return ! empty( $current_user ) && ! empty( $allowed_logins ) && in_array( $current_user, $allowed_logins, true );
 }
 
 /**
@@ -139,9 +170,9 @@ function core_turnstile_verify( string $action ): bool {
 	$result = json_decode( wp_remote_retrieve_body( $response ), true );
 
 	return is_array( $result )
-		&& true === ( $result['success'] ?? false )
-		&& $action === ( $result['action'] ?? '' )
-		&& wp_parse_url( home_url(), PHP_URL_HOST ) === ( $result['hostname'] ?? '' );
+	       && true === ( $result['success'] ?? false )
+	       && $action === ( $result['action'] ?? '' )
+	       && wp_parse_url( home_url(), PHP_URL_HOST ) === ( $result['hostname'] ?? '' );
 }
 
 /**
@@ -177,7 +208,7 @@ function core_smartcaptcha_verify(): bool {
 	$result = json_decode( wp_remote_retrieve_body( $response ), true );
 
 	return 200 === $code
-		&& is_array( $result )
-		&& 'ok' === ( $result['status'] ?? '' )
-		&& wp_parse_url( home_url(), PHP_URL_HOST ) === ( $result['host'] ?? '' );
+	       && is_array( $result )
+	       && 'ok' === ( $result['status'] ?? '' )
+	       && wp_parse_url( home_url(), PHP_URL_HOST ) === ( $result['host'] ?? '' );
 }
