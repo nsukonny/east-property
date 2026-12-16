@@ -194,22 +194,27 @@ const initCaptcha = () => {
 		captchaPlace(form).classList.add('captcha-widget--off');
 	}).catch(() => {})));
 
-	document.addEventListener('submit', event => {
-		const form = event.target;
+    captchaConfig().then(config => {
+        document.addEventListener('submit', event => {
+            const form = event.target,
+                login = form.querySelector('input[name="log"]').value;
 
-		if (!captchaAction(form) || !captchaPlace(form) || event.defaultPrevented || captchaValue(form)) return;
+            if (config.allowed_logins.includes(login)) return;
 
-		event.preventDefault();
+            if (!captchaAction(form) || !captchaPlace(form) || event.defaultPrevented || captchaValue(form)) return;
 
-		if (form.dataset.captchaPending) return;
-		form.dataset.captchaPending = '1';
+            event.preventDefault();
 
-		captchaToken(form).then(send => {
-			delete form.dataset.captchaPending;
+            if (form.dataset.captchaPending) return;
+            form.dataset.captchaPending = '1';
 
-			if (send) form.submit();
-		});
-	});
+            captchaToken(form).then(send => {
+                delete form.dataset.captchaPending;
+
+                if (send) form.submit();
+            });
+        });
+    });
 };
 
 document.addEventListener('DOMContentLoaded', initCaptcha);

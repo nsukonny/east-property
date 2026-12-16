@@ -6,10 +6,12 @@
 /**
  * Whether the request reached the origin through a trusted reverse proxy, such as the Moscow one.
  *
+ * Behind nginx realip REMOTE_ADDR is the visitor, so the connection address comes from REALIP_REMOTE_ADDR.
+ *
  * @return bool
  */
 function core_is_trusted_proxy_request(): bool {
-	$remote = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : '';
+	$remote = (string) ( $_SERVER['REALIP_REMOTE_ADDR'] ?? $_SERVER['REMOTE_ADDR'] ?? '' );
 
 	return in_array( $remote, (array) apply_filters( 'core_trusted_proxies', array( '200.165.225.181' ) ), true );
 }
