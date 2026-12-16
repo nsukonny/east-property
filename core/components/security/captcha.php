@@ -55,12 +55,12 @@ function core_captcha_provider(): string {
 function core_captcha_client(): array {
 	$provider = core_captcha_provider();
 
-	$allowed_logins        = array_map( 'trim', explode( ',', ( core_env( 'CAPTCHA_ALLOWED_LOGINS' ) ?? '' ) ) );
+	$allowed_logins = array_map( 'trim', explode( ',', ( core_env( 'CAPTCHA_ALLOWED_LOGINS' ) ?? '' ) ) );
 
 	return array(
-		'provider'              => $provider,
-		'sitekey'               => '' !== $provider ? core_captcha_keys()[ $provider ]['site'] : '',
-		'visible'               => '1' === core_captcha_local_flag( 'CAPTCHA_VISIBLE' ),
+		'provider'       => $provider,
+		'sitekey'        => '' !== $provider ? core_captcha_keys()[ $provider ]['site'] : '',
+		'visible'        => '1' === core_captcha_local_flag( 'CAPTCHA_VISIBLE' ),
 		'allowed_logins' => $allowed_logins,
 	);
 }
@@ -83,11 +83,6 @@ add_action( 'wp_ajax_nopriv_core_captcha_config', 'core_ajax_captcha_config' );
  * @return void
  */
 function core_captcha_placeholder(): void {
-
-	if ( core_captcha_allowed_for() ) {
-		return;
-	}
-
 	foreach ( core_captcha_keys() as $keys ) {
 		if ( '' !== $keys['site'] && '' !== $keys['secret'] ) {
 			echo '<div class="captcha-widget" data-captcha-widget></div>';

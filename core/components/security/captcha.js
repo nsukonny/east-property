@@ -1,6 +1,6 @@
 const CAPTCHA_ACTIONS = {
-	core_account_login: 'login',
-	core_account_register: 'register',
+    core_account_login: 'login',
+    core_account_register: 'register',
 };
 
 const SMARTCAPTCHA_LANGUAGES = ['ru', 'en', 'be', 'kk', 'tt', 'uk', 'uz', 'tr'];
@@ -12,47 +12,47 @@ let captchaSettings = null;
  * Captcha settings for this visitor's route, asked once per page and never taken from the page cache.
  */
 const captchaConfig = () => {
-	captchaSettings ??= fetch(window.ajax_object?.ajax_url, {
-		method: 'POST',
-		body: new URLSearchParams({action: 'core_captcha_config'}),
-	})
-		.then(response => response.json())
-		.then(response => (response?.success && response.data?.provider && response.data.sitekey ? response.data : null))
-		.catch(() => {
-			captchaSettings = null;
+    captchaSettings ??= fetch(window.ajax_object?.ajax_url, {
+        method: 'POST',
+        body: new URLSearchParams({action: 'core_captcha_config'}),
+    })
+        .then(response => response.json())
+        .then(response => (response?.success && response.data?.provider && response.data.sitekey ? response.data : null))
+        .catch(() => {
+            captchaSettings = null;
 
-			return null;
-		});
+            return null;
+        });
 
-	return captchaSettings;
+    return captchaSettings;
 };
 
 /**
  * Load the provider script once; gives up after 8 seconds.
  */
 const loadCaptcha = provider => {
-	captchaLoader ??= new Promise((resolve, reject) => {
-		const script = document.createElement('script');
-		const timer = setTimeout(reject, 8000);
-		const ready = api => {
-			clearTimeout(timer);
-			resolve(api);
-		};
+    captchaLoader ??= new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        const timer = setTimeout(reject, 8000);
+        const ready = api => {
+            clearTimeout(timer);
+            resolve(api);
+        };
 
-		if ('smartcaptcha' === provider) {
-			window.coreSmartCaptchaReady = () => ready(window.smartCaptcha);
-			script.src = 'https://smartcaptcha.cloud.yandex.ru/captcha.js?render=onload&onload=coreSmartCaptchaReady';
-		} else {
-			script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-			script.onload = () => ready(window.turnstile);
-		}
+        if ('smartcaptcha' === provider) {
+            window.coreSmartCaptchaReady = () => ready(window.smartCaptcha);
+            script.src = 'https://smartcaptcha.cloud.yandex.ru/captcha.js?render=onload&onload=coreSmartCaptchaReady';
+        } else {
+            script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+            script.onload = () => ready(window.turnstile);
+        }
 
-		script.async = true;
-		script.onerror = reject;
-		document.head.append(script);
-	});
+        script.async = true;
+        script.onerror = reject;
+        document.head.append(script);
+    });
 
-	return captchaLoader;
+    return captchaLoader;
 };
 
 const captchaPlace = form => form.querySelector('[data-captcha-widget]');
@@ -69,135 +69,137 @@ const captchaCancelled = form => form.dispatchEvent(new CustomEvent('captcha:can
  * Render the widget into the place the form reserves for it, once.
  */
 const renderCaptcha = (form, config) => {
-	if (form.captchaWidget) return form.captchaWidget;
+    if (form.captchaWidget) return form.captchaWidget;
 
-	form.captchaWidget = loadCaptcha(config.provider).then(api => {
-		const container = captchaPlace(form);
-		const language = window.ajax_object?.language || '';
+    form.captchaWidget = loadCaptcha(config.provider).then(api => {
+        const container = captchaPlace(form);
+        const language = window.ajax_object?.language || '';
 
-		if (!container) throw new Error('No captcha placeholder');
+        if (!container) throw new Error('No captcha placeholder');
 
-		container.classList.add(`captcha-widget--${config.provider}`);
+        container.classList.add(`captcha-widget--${config.provider}`);
 
-		if ('smartcaptcha' === config.provider) {
-			const id = api.render(container, {
-				sitekey: config.sitekey,
-				invisible: true,
-				test: Boolean(config.visible),
-				hl: SMARTCAPTCHA_LANGUAGES.includes(language) ? language : 'en',
-				callback: () => captchaAnswered(form),
-			});
+        if ('smartcaptcha' === config.provider) {
+            const id = api.render(container, {
+                sitekey: config.sitekey,
+                invisible: true,
+                test: Boolean(config.visible),
+                hl: SMARTCAPTCHA_LANGUAGES.includes(language) ? language : 'en',
+                callback: () => captchaAnswered(form),
+            });
 
-			api.subscribe(id, 'network-error', () => captchaAnswered(form));
-			api.subscribe(id, 'challenge-hidden', () => setTimeout(() => {
-				if (!captchaValue(form)) captchaCancelled(form);
-			}, 300));
+            api.subscribe(id, 'network-error', () => captchaAnswered(form));
+            api.subscribe(id, 'challenge-hidden', () => setTimeout(() => {
+                if (!captchaValue(form)) captchaCancelled(form);
+            }, 300));
 
-			return {execute: () => api.execute(id), reset: () => api.reset(id)};
-		}
+            return {execute: () => api.execute(id), reset: () => api.reset(id)};
+        }
 
-		const id = api.render(container, {
-			sitekey: config.sitekey,
-			action: captchaAction(form),
-			theme: 'light',
-			language: language || 'auto',
-			execution: 'execute',
-			'refresh-expired': 'manual',
-			callback: () => captchaAnswered(form),
-			'error-callback': () => captchaAnswered(form),
-			'expired-callback': () => api.reset(id),
-		});
+        const id = api.render(container, {
+            sitekey: config.sitekey,
+            action: captchaAction(form),
+            theme: 'light',
+            language: language || 'auto',
+            execution: 'execute',
+            'refresh-expired': 'manual',
+            callback: () => captchaAnswered(form),
+            'error-callback': () => captchaAnswered(form),
+            'expired-callback': () => api.reset(id),
+        });
 
-		api.execute(id);
+        api.execute(id);
 
-		return {execute: () => api.execute(id), reset: () => api.reset(id)};
-	});
+        return {execute: () => api.execute(id), reset: () => api.reset(id)};
+    });
 
-	form.captchaWidget.catch(() => {
-		captchaLoader = null;
-		form.captchaWidget = null;
-	});
+    form.captchaWidget.catch(() => {
+        captchaLoader = null;
+        form.captchaWidget = null;
+    });
 
-	return form.captchaWidget;
+    return form.captchaWidget;
 };
 
 /**
  * Wait for the captcha answer: true to send the form, false when the visitor closed the challenge.
  */
 export const captchaToken = async form => {
-	if (!captchaAction(form) || !captchaPlace(form)) return true;
+    if (!captchaAction(form) || !captchaPlace(form)) return true;
 
-	const config = await captchaConfig();
+    const config = await captchaConfig();
 
-	if (!config || captchaValue(form)) return true;
+    if (!config || captchaValue(form)) return true;
 
-	return new Promise(resolve => {
-		const finish = result => {
-			form.removeEventListener('captcha:answered', answered);
-			form.removeEventListener('captcha:cancelled', cancelled);
-			resolve(result);
-		};
-		const answered = () => finish(true);
-		const cancelled = () => finish(false);
+    return new Promise(resolve => {
+        const finish = result => {
+            form.removeEventListener('captcha:answered', answered);
+            form.removeEventListener('captcha:cancelled', cancelled);
+            resolve(result);
+        };
+        const answered = () => finish(true);
+        const cancelled = () => finish(false);
 
-		form.addEventListener('captcha:answered', answered);
-		form.addEventListener('captcha:cancelled', cancelled);
-		renderCaptcha(form, config).then(widget => widget.execute()).catch(() => captchaAnswered(form));
-	});
+        form.addEventListener('captcha:answered', answered);
+        form.addEventListener('captcha:cancelled', cancelled);
+        renderCaptcha(form, config).then(widget => widget.execute()).catch(() => captchaAnswered(form));
+    });
 };
 
 /**
  * Drop the spent token so the next attempt gets a fresh one.
  */
 export const captchaReset = form => {
-	form.captchaWidget?.then(widget => widget.reset()).catch(() => {});
+    form.captchaWidget?.then(widget => widget.reset()).catch(() => {
+    });
 };
 
 /**
  * Call back once the form is shown: its modal opens, or a form on the page scrolls into view.
  */
 const whenFormShown = (form, callback) => {
-	const modal = form.closest('.modal-wrapper');
+    const modal = form.closest('.modal-wrapper');
 
-	if (!modal) {
-		const observer = new IntersectionObserver(entries => {
-			if (!entries.some(entry => entry.isIntersecting)) return;
+    if (!modal) {
+        const observer = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
 
-			observer.disconnect();
-			callback();
-		});
+            observer.disconnect();
+            callback();
+        });
 
-		observer.observe(form);
-		return;
-	}
+        observer.observe(form);
+        return;
+    }
 
-	const observer = new MutationObserver(() => {
-		if (!modal.classList.contains('modal-wrapper-active')) return;
+    const observer = new MutationObserver(() => {
+        if (!modal.classList.contains('modal-wrapper-active')) return;
 
-		observer.disconnect();
-		callback();
-	});
+        observer.disconnect();
+        callback();
+    });
 
-	observer.observe(modal, {attributes: true, attributeFilter: ['class']});
+    observer.observe(modal, {attributes: true, attributeFilter: ['class']});
 };
 
 /**
  * Render the widget as soon as its form is shown; hold the form until the captcha answers.
  */
 const initCaptcha = () => {
-	const forms = [...document.querySelectorAll('form')].filter(form => captchaAction(form) && captchaPlace(form));
-	if (!forms.length) return;
+    const forms = [...document.querySelectorAll('form')].filter(form => captchaAction(form) && captchaPlace(form));
+    if (!forms.length) return;
 
-	forms.forEach(form => whenFormShown(form, () => captchaConfig().then(config => {
-		if (config) return renderCaptcha(form, config);
+    forms.forEach(form => whenFormShown(form, () => captchaConfig().then(config => {
+        if (config) return renderCaptcha(form, config);
 
-		captchaPlace(form).classList.add('captcha-widget--off');
-	}).catch(() => {})));
+        captchaPlace(form).classList.add('captcha-widget--off');
+    }).catch(() => {
+    })));
 
-    captchaConfig().then(config => {
-        document.addEventListener('submit', event => {
+    document.addEventListener('submit', event => {
+        captchaConfig().then(config => {
             const form = event.target,
-                login = form.querySelector('input[name="log"]').value;
+                login = form.querySelector('input[name="log"]')?.value;
 
             if (config.allowed_logins.includes(login)) return;
 
