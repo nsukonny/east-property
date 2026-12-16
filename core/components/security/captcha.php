@@ -38,6 +38,10 @@ function core_captcha_local_flag( string $name ): string {
  * @return string
  */
 function core_captcha_provider(): string {
+	if ( core_captcha_allowed_for() ) {
+		return '';
+	}
+
 	$forced   = core_captcha_local_flag( 'CAPTCHA_PROVIDER' );
 	$provider = in_array( $forced, array( 'turnstile', 'smartcaptcha' ), true )
 		? $forced
@@ -130,11 +134,8 @@ function core_captcha_allowed_for(): bool {
 	$allowed_logins_string = core_env( 'CAPTCHA_ALLOWED_LOGINS' ) ?? '';
 	$allowed_logins        = array_map( 'trim', explode( ',', $allowed_logins_string ) );
 	$current_user          = $_REQUEST['log'] ?? '';
-	if ( in_array( $current_user, $allowed_logins, true ) ) {
-		return true;
-	}
 
-	return false;
+	return ! empty( $allowed_logins ) && in_array( $current_user, $allowed_logins, true );
 }
 
 /**
