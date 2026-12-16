@@ -55,11 +55,13 @@ function core_captcha_provider(): string {
 function core_captcha_client(): array {
 	$provider = core_captcha_provider();
 
+	$allowed_logins        = array_map( 'trim', explode( ',', ( core_env( 'CAPTCHA_ALLOWED_LOGINS' ) ?? '' ) ) );
+
 	return array(
-		'provider'       => $provider,
-		'sitekey'        => '' !== $provider ? core_captcha_keys()[ $provider ]['site'] : '',
-		'visible'        => '1' === core_captcha_local_flag( 'CAPTCHA_VISIBLE' ),
-		'allowed_logins' => array_map( 'trim', explode( ',', ( core_env( 'CAPTCHA_ALLOWED_LOGINS' ) ?? '' ) ) ),
+		'provider'              => $provider,
+		'sitekey'               => '' !== $provider ? core_captcha_keys()[ $provider ]['site'] : '',
+		'visible'               => '1' === core_captcha_local_flag( 'CAPTCHA_VISIBLE' ),
+		'allowed_logins' => $allowed_logins,
 	);
 }
 
@@ -132,7 +134,7 @@ function core_captcha_allowed_for(): bool {
 
 	$allowed_logins_string = core_env( 'CAPTCHA_ALLOWED_LOGINS' ) ?? '';
 	$allowed_logins        = array_map( 'trim', explode( ',', $allowed_logins_string ) );
-	$current_user          = $_REQUEST['log'];
+	$current_user          = $_REQUEST['log'] ?? '';
 	if ( in_array( $current_user, $allowed_logins, true ) ) {
 		return true;
 	}
